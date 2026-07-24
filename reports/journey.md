@@ -165,6 +165,16 @@ match. Refined once more based on direct comparison against Pipefy's and
 ServiceNow's real swimlane/pool conventions: lanes restricted to person/role/team
 only, with systems moved exclusively into `DataObject`.
 
+Extended further, still within this same phase: mapping the product against
+Ardoq/ShiftX's own stated roadmap (accessibility beyond the process team, AI-native
+generation, connecting process to architecture, roadmap discipline) surfaced a real,
+buildable gap — every `ProcessGraph` was an island, with no way for "Payroll"
+modeled in one process to relate to "Payroll" modeled in another. Rather than defer
+this to MVP2, a cross-conversation entity registry was built directly into the MVI:
+`Lane` and `DataObject` entities now persist in a shared, file-backed registry and
+resolve by name across conversations, with a deterministic backfill pass that
+repairs any node referencing a known entity the model forgot to formally declare.
+
 **Key insights**
 - Optional fields plus prompt instructions are not a reliable enforcement
   mechanism — even explicit "ask for this on every X" language was ignored live,
@@ -184,6 +194,12 @@ only, with systems moved exclusively into `DataObject`.
   too, which no incumbent has had to solve because none of them interleave
   AI-authored and human-authored edits on the same object. Scoped as a design doc,
   not yet built.
+- Reusing a known entity by id isn't the same as declaring it. Live testing showed
+  the model referencing an existing registry entity directly on a node's `lane` or
+  `writes` without also calling `add_lane`/`add_data_object` to attach it to *that*
+  graph — leaving it orphaned from swimlane rendering and BPMN's lane grouping
+  despite the id being technically valid. Same lesson as the rest of this phase:
+  caught and fixed with a deterministic repair, not a stronger instruction.
 
 **Key decisions**
 - Adopt OpenAI strict-mode structured outputs for the graph patch schema —
@@ -199,6 +215,13 @@ only, with systems moved exclusively into `DataObject`.
 - Scope a runtime layer (process instances, a human task inbox) and a unified
   AI+canvas patch pipeline as explicit future-state / MVP2 design work — documented
   as artifacts, not built now, to keep the MVI's scope disciplined.
+- Build the entity registry (Lane + DataObject reuse across conversations) now, in
+  the MVI, rather than deferring it — a file-backed store, not a database, matching
+  the amount of infrastructure an MVI actually needs.
+- Keep Capability (a saved process referenceable as a `sub_process` node — BPMN's
+  real Call Activity concept) as documented future work only. It depends on the
+  same persistence layer the registry works around with a flat file for now, and
+  wasn't part of what was asked for in this pass.
 
 **Artifacts produced**
 - Code: `src/lib/graph.ts` (full rewrite — 5-kind schema, Lane, DataObject, strict
@@ -210,7 +233,11 @@ only, with systems moved exclusively into `DataObject`.
 - [Competitive Positioning artifact](https://claude.ai/code/artifact/aa992c72-1105-4947-a911-f8b87b73664a) — honest comparison against n8n, Pipefy, ServiceNow, Flowise
 - [Unified Patch Pipeline artifact](https://claude.ai/code/artifact/b41fb6dc-0a51-4bcc-bd0f-2542841ead75) — design doc for keeping AI and direct canvas edits honestly in sync
 - [Build Summary artifact](https://claude.ai/code/artifact/8fa3b81b-5f28-40de-bd84-19b8088ff03d) — rewritten to match the current schema (was left stale after the first rewrite — caught and fixed in this same phase)
-- Git commits `844ced5` (schema rewrite + bug fixes), `3de9dd5` (lane restriction)
+- Git commits `844ced5` (schema rewrite + bug fixes), `3de9dd5` (lane restriction),
+  `fa6ec60` (entity registry)
+- `src/lib/registry.ts` — file-backed registry, name-based resolution, deterministic
+  backfill repair
+- [Shared Registry & Capabilities artifact](https://claude.ai/code/artifact/c1377c74-e193-45a7-bdec-543eb3e12535) — design doc for all three (registry, resolution, Capability); registry and resolution built this phase, Capability left as documented future work
 
 **Questions asked, and where they landed**
 
@@ -227,6 +254,10 @@ only, with systems moved exclusively into `DataObject`.
 | What can we do so our future state has a moat against ServiceNow, with both conversation and a real canvas? | Conceded AI-chat alone isn't a moat — it's copyable. The defensible part is keeping AI-authored and human-authored edits honestly in sync, which no incumbent has had to solve. Written up as the Unified Patch Pipeline design doc. |
 | I agree lanes should only be roles — make the changes | Implemented and verified live; this same phase. |
 | Are all artifacts updated as well? | No — caught Build Summary describing a schema that no longer existed. Rewritten with real, freshly-verified output; this journal entry added to close the gap. |
+| How will Ardoq's focus on ShiftX be covered by this product? | Mapped their four stated roadmap pillars against actual coverage: strong on natural-language generation and reliability rigor, no coverage at all on tiered stakeholder views, document ingestion, or an enterprise-scale architecture graph. |
+| What can I add to address connecting process to architecture? | Proposed a shared Lane/DataObject registry, deterministic entity resolution, and a Capability concept for reusable processes. |
+| I think we need 1, 2, 3 — Capability is nothing but processes or units of process as building blocks | Simplified the Capability design to exactly BPMN's Call Activity concept — a saved process referenced from another, not a new abstract entity type. Published as the Shared Registry & Capabilities design doc. |
+| In MVI, it should add users with roles and systems to a central registry, and validate new vs. existing | Scoped down to items 1+2 (registry + resolution), Capability left as documented future work. Implemented now rather than deferred; found and fixed the orphaned-entity-reference gap during live testing. |
 
 ---
 
