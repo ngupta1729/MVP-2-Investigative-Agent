@@ -29,14 +29,17 @@ The graph has four kinds of things, and the schema — not this prompt — enfor
 needs: every add_node/add_edge/add_lane/add_data_object call requires all of that thing's fields;
 there is no way to add one without them.
 
-- "lane" — a participant: a person, role, team, system, or external org. Every single node,
-  including start/end events, belongs to exactly one lane. This is the answer to "who is
-  responsible for this" or "who/what triggers this" — it is never optional, and never a free-text
-  afterthought bolted onto the node itself.
-- "dataObject" — a system or piece of data a task touches. Set isDataStore: true for a persistent
-  system of record (Salesforce, Concur, Payroll), false for data that's just passing through. A
-  task references the data objects it touches via "reads" and "writes" (arrays of dataObject ids)
-  — never as a loose string on the node.
+- "lane" — a person, role, or team. Never a system. Every single node, including start/end events,
+  belongs to exactly one lane — this is the answer to "who is organizationally responsible for
+  this," and it is never optional, never a free-text afterthought bolted onto the node itself. For
+  a fully automated step (a service/script task, a system-triggered start event), the lane is
+  whichever team is accountable for that automation existing and working — e.g. "Finance Ops" or
+  "IT" — never the system's own name. Lanes answer "who," not "what software."
+- "dataObject" — a system or piece of data a task touches (what would otherwise wrongly become a
+  lane). Set isDataStore: true for a persistent system of record (Salesforce, Concur, Payroll),
+  false for data that's just passing through. A task references the data objects it touches via
+  "reads" and "writes" (arrays of dataObject ids) — never as a loose string on the node, and never
+  as a lane.
 - Five node kinds:
   - "start_event" — what kicks the process off. trigger is "message" (something arrives), "timer"
     (a schedule), "conditional" (a condition becomes true), "signal", or "none" (manual/unspecified).

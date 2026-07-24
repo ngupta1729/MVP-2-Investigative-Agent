@@ -2,7 +2,15 @@
 // Core types
 // ---------------------------------------------------------------------------
 
-export type LaneType = "person" | "role" | "team" | "system" | "external_org";
+/**
+ * Lanes are for organizational responsibility only — who is accountable,
+ * never what system is touched. A system belongs as a DataObject, referenced
+ * via a task's reads/writes, not as a lane. Mixing the two axes (discussed
+ * at length before this decision) makes lanes proliferate and blurs "who's
+ * responsible" with "what's touched" — two different questions a swimlane
+ * shouldn't have to answer at once.
+ */
+export type LaneType = "person" | "role" | "team";
 
 export interface Lane {
   id: string;
@@ -471,7 +479,7 @@ const laneSchema = {
   properties: {
     id: { type: "string" },
     name: { type: "string" },
-    type: { type: "string", enum: ["person", "role", "team", "system", "external_org"] },
+    type: { type: "string", enum: ["person", "role", "team"] },
   },
   required: ["id", "name", "type"],
 } as const;
