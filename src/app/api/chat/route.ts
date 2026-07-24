@@ -9,6 +9,7 @@ import {
   type GraphPatchOp,
   type ProcessGraph,
 } from "@/lib/graph";
+import { backfillFromRegistry, loadRegistry, resolvePatchAgainstRegistry, saveRegistry } from "@/lib/registry";
 
 export const runtime = "nodejs";
 
@@ -64,7 +65,10 @@ there is no way to add one without them.
   change is a small patch layered on top. add_node/add_edge/add_lane/add_data_object also serve as
   "update": call one again with the same id and corrected fields to overwrite it.
 - Reuse an existing lane or data object (by id) whenever new information belongs to one already on
-  the graph, instead of creating a near-duplicate.
+  the graph, instead of creating a near-duplicate. This also applies across conversations: you'll
+  be shown "Known organizational entities" from other processes built earlier — reuse one of those
+  ids/names if it's the same person, role, team, or system, rather than creating a near-duplicate.
+  You don't have to get this perfect; the server also checks names structurally before finalizing.
 - Ask clarifying questions the way a senior BA would: who's responsible, exceptions, failure/error
   paths, which system holds the data, whether a step is manual or automated, branch conditions.
   Don't interrogate about everything — a handful of sharp questions beats an exhaustive checklist.
@@ -149,6 +153,7 @@ export async function POST(req: NextRequest) {
   }
 
   const client = new OpenAI({ apiKey });
+  const registry = loadRegistry();
 
   const completion = await client.chat.completions.create({
     model: "gpt-4o",
@@ -157,6 +162,12 @@ export async function POST(req: NextRequest) {
       {
         role: "system",
         content: `Current process graph (JSON): ${JSON.stringify(graph)}`,
+      },
+      {
+        role: "system",
+        content: `Known organizational entities from other processes (reuse these ids/names when they match — do not recreate them): ${JSON.stringify(
+          { lanes: registry.lanes, dataObjects: registry.dataObjects },
+        )}`,
       },
       ...messages.map((m) => ({ role: m.role, content: m.content })),
     ],
@@ -186,9 +197,36 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const patchOps = parsed.graph_patch ?? [];
-  const updatedGraph = applyGraphPatch(graph, patchOps);
+  // Resolve proposed lanes/data objects against the central registry before applying —
+  // deterministic name matching, not left to the model to remember to search first. Any
+  // node in the same patch referencing a proposed id gets remapped consistently if that
+  // id resolved to an existing registry entry instead of staying new.
+  const { ops: patchOps, resolutions } = resolvePatchAgainstRegistry(
+    parsed.graph_patch ?? [],
+    registry,
+  );
+  if (resolutions.length > 0) saveRegistry(registry);
+
+  const patchedGraph = applyGraphPatch(graph, patchOps);
+
+  // A node can reference a known registry id (e.g. an existing "Manager" lane) without the
+  // model also calling add_lane for it — that leaves the entity orphaned from this graph's
+  // own lane/dataObject lists, invisible to swimlane rendering and BPMN grouping. Repaired
+  // here from the registry rather than trusted to the model's follow-through.
+  const { graph: updatedGraph, attached } = backfillFromRegistry(patchedGraph, registry);
+
   const changeSummary = summarizeGraphPatch(patchOps, graph, updatedGraph);
+
+  const allResolutions = [...resolutions, ...attached];
+  const registryNote =
+    allResolutions.length > 0
+      ? `Registry check:\n${allResolutions
+          .map(
+            (r) =>
+              `• ${r.name} (${r.kind === "lane" ? "lane" : "system"}) — ${r.isNew ? "new" : "existing, reused"}`,
+          )
+          .join("\n")}`
+      : "";
 
   const modelClaimsComplete = Boolean(parsed.interview_complete);
   const completeness = checkGraphCompleteness(updatedGraph);
@@ -202,7 +240,7 @@ export async function POST(req: NextRequest) {
       : "";
 
   const reply =
-    [changeSummary, completenessNote, parsed.message].filter(Boolean).join("\n\n") ||
+    [registryNote, changeSummary, completenessNote, parsed.message].filter(Boolean).join("\n\n") ||
     "Got it — let's keep going.";
 
   return NextResponse.json({
