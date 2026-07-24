@@ -109,11 +109,11 @@ export default function Home() {
           {error}
         </div>
       )}
-      <div className="grid flex-1 grid-cols-[380px_1fr] overflow-hidden">
-        <div className="border-r">
+      <div className="grid min-h-0 flex-1 grid-cols-[380px_1fr] overflow-hidden">
+        <div className="min-h-0 border-r">
           <ChatPanel messages={messages} onSend={handleSend} loading={loading} />
         </div>
-        <div className="relative">
+        <div className="relative min-h-0">
           <GraphCanvas graph={graph} />
         </div>
       </div>

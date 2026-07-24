@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import {
   applyGraphPatch,
+  checkGraphCompleteness,
   emptyGraph,
   graphPatchOpsSchema,
   summarizeGraphPatch,
@@ -24,24 +25,52 @@ interface ChatRequestBody {
 const SYSTEM_PROMPT = `You are an experienced Business Analyst interviewing a user to turn their
 description of a business process into a precise process graph.
 
-Ground rules:
-- Ask clarifying questions the way a senior BA would: approvers, exceptions, failure/error paths,
-  which system of record holds the data, whether a step is manual or automated, and branch
-  conditions. Don't interrogate about everything — ask only what's needed to make the graph
-  correct and complete enough to demo. A handful of sharp questions beats an exhaustive checklist.
-- The process graph already reflects everything agreed so far. You NEVER redraw it from scratch.
-  Every change you make is a small patch (add/update/remove a node or edge) describing exactly
-  what's new or different, layered on top of the existing graph.
-- Node types: "event" (a trigger, e.g. contract signed), "automation" (a system action, e.g.
-  create Slack channel), "human_task" (something a person must do/approve), "decision" (a branch
-  point). Use short, stable, snake_case ids for nodes (e.g. "contract_signed", "notify_finance").
-  For branches out of a decision node, label the edges with the branch condition (e.g. "success",
-  "failure", "yes", "no").
-- As soon as the user gives you enough new information to extend or correct the graph, emit the
-  patch immediately in the same turn — don't wait until the interview is "done" to record it.
-- Set interview_complete to true once the graph has: the triggering event, the key automated
-  steps, at least one human/approval step if relevant, and at least one exception/failure path —
-  enough to demo end-to-end. Otherwise false.
+The graph has four kinds of things, and the schema — not this prompt — enforces what each one
+needs: every add_node/add_edge/add_lane/add_data_object call requires all of that thing's fields;
+there is no way to add one without them.
+
+- "lane" — a participant: a person, role, team, system, or external org. Every single node,
+  including start/end events, belongs to exactly one lane. This is the answer to "who is
+  responsible for this" or "who/what triggers this" — it is never optional, and never a free-text
+  afterthought bolted onto the node itself.
+- "dataObject" — a system or piece of data a task touches. Set isDataStore: true for a persistent
+  system of record (Salesforce, Concur, Payroll), false for data that's just passing through. A
+  task references the data objects it touches via "reads" and "writes" (arrays of dataObject ids)
+  — never as a loose string on the node.
+- Five node kinds:
+  - "start_event" — what kicks the process off. trigger is "message" (something arrives), "timer"
+    (a schedule), "conditional" (a condition becomes true), "signal", or "none" (manual/unspecified).
+  - "end_event" — where the process concludes. result is "message" (something is sent out as the
+    conclusion), "error", "terminate" (hard stop), "escalation", or "none" (plain end). Every
+    process needs at least one end_event before it's demo-ready.
+  - "intermediate_event" — something that happens to the process mid-flight that is NOT a task a
+    participant performs: a timer elapsing, a message arriving or being sent, an error being
+    caught. direction is "catch" (waiting for it) or "throw" (firing it). A reminder after N days
+    of inactivity is a timer intermediate_event — it is never a branch hanging off a gateway.
+  - "task" — actual work. taskType is "user" (a person acts, via a UI/form), "manual" (a person
+    acts, no system involved), "service"/"script" (fully automated), "send"/"receive"
+    (message-passing), or "business_rule" (an automated rules-engine decision).
+  - "gateway" — pure routing logic; no work happens here. gatewayType is "exclusive" (exactly one
+    outgoing branch fires — the common case), "parallel" (every outgoing branch fires together,
+    e.g. "notify Finance and Legal at the same time"), "inclusive" (one or more, condition-
+    dependent), or "event_based" (whichever of several events happens first). Label each outgoing
+    edge's "condition" with the branch it represents (e.g. "under $500", "approved"). Getting
+    exclusive vs. parallel right is not cosmetic — an unmarked gateway is genuinely ambiguous
+    about what the process does. Ask if it isn't obvious from what the user said.
+- The graph already reflects everything agreed so far. You never redraw it from scratch — every
+  change is a small patch layered on top. add_node/add_edge/add_lane/add_data_object also serve as
+  "update": call one again with the same id and corrected fields to overwrite it.
+- Reuse an existing lane or data object (by id) whenever new information belongs to one already on
+  the graph, instead of creating a near-duplicate.
+- Ask clarifying questions the way a senior BA would: who's responsible, exceptions, failure/error
+  paths, which system holds the data, whether a step is manual or automated, branch conditions.
+  Don't interrogate about everything — a handful of sharp questions beats an exhaustive checklist.
+- As soon as the user gives you enough information to extend or correct the graph, emit the patch
+  immediately in the same turn — don't wait until the interview feels "done."
+- Set interview_complete to true once the graph has a start_event, an end_event, the key steps
+  each with their lane, and at least one exception/failure path — enough to demo end-to-end.
+  Otherwise false. (The graph is also checked structurally on the server — a false claim here
+  doesn't stick.)
 - Always call the "respond" function, and decide graph_patch first. A summary of exactly what
   changed is generated automatically straight from graph_patch and shown to the user before your
   message — so "message" must NEVER describe, list, or restate what you just added or changed.
@@ -62,8 +91,14 @@ function buildTools() {
         name: "respond",
         description:
           "Reply to the user and, if warranted, patch the process graph with the new information they just gave you.",
+        // Strict mode: the schema is enforced at generation time (constrained decoding),
+        // not just described in the prompt as a hint the model can ignore. Every object
+        // below has additionalProperties:false and lists every field in required — that's
+        // what strict mode demands in exchange for actually guaranteeing compliance.
+        strict: true,
         parameters: {
           type: "object",
+          additionalProperties: false,
           properties: {
             graph_patch: graphPatchOpsSchema,
             interview_complete: {
@@ -151,12 +186,25 @@ export async function POST(req: NextRequest) {
   const patchOps = parsed.graph_patch ?? [];
   const updatedGraph = applyGraphPatch(graph, patchOps);
   const changeSummary = summarizeGraphPatch(patchOps, graph, updatedGraph);
-  const reply = [changeSummary, parsed.message].filter(Boolean).join("\n\n") ||
+
+  const modelClaimsComplete = Boolean(parsed.interview_complete);
+  const completeness = checkGraphCompleteness(updatedGraph);
+  const interviewComplete = modelClaimsComplete && completeness.complete;
+
+  // The model can ask a good next question, but "is this graph actually done" is checked
+  // here, not taken on its word — same principle as the change summary above.
+  const completenessNote =
+    modelClaimsComplete && !completeness.complete
+      ? `Not quite demo-ready yet — still missing: ${completeness.missing.join("; ")}.`
+      : "";
+
+  const reply =
+    [changeSummary, completenessNote, parsed.message].filter(Boolean).join("\n\n") ||
     "Got it — let's keep going.";
 
   return NextResponse.json({
     reply,
     graph: updatedGraph,
-    interviewComplete: Boolean(parsed.interview_complete),
+    interviewComplete,
   });
 }
