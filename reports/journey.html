@@ -240,6 +240,94 @@
     font-size: 0.85rem;
   }
 
+  /* step flow with Q&A accordions (Ideation onward) */
+  .step-flow { position: relative; margin: 0; padding: 0; list-style: none; }
+  .step-flow-item { position: relative; padding: 0 0 2rem 2.3rem; }
+  .step-flow-item:last-child { padding-bottom: 0; }
+  .step-flow-item::before {
+    content: "";
+    position: absolute;
+    left: 0.54rem;
+    top: 1.7rem;
+    bottom: -0.4rem;
+    width: 1px;
+    background: var(--line);
+  }
+  .step-flow-item:last-child::before { display: none; }
+  .step-flow-marker {
+    position: absolute;
+    left: 0;
+    top: 0.15rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .step-flow-head { margin: 0 0 0.85rem; }
+  .step-flow-name {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", monospace;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 0.3rem;
+  }
+  .step-flow-summary { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+  .qa {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper-raised);
+    margin-bottom: 0.6rem;
+  }
+  .qa:last-child { margin-bottom: 0; }
+  .qa summary {
+    cursor: pointer;
+    padding: 0.6rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::before {
+    content: "+";
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", monospace;
+    flex: none;
+  }
+  .qa[open] summary::before { content: "\2013"; }
+  .qa-answer {
+    padding: 0.7rem 1rem 0.9rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    border-top: 1px solid var(--line);
+  }
+  .qa-summary-line { margin: 0 0 1rem; font-weight: 600; color: var(--ink); }
+  .qa-turn { margin: 0 0 1rem; padding-left: 0.85rem; border-left: 2px solid var(--line); }
+  .qa-turn:last-child { margin-bottom: 0; }
+  .qa-turn-label {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+  }
+  .qa-turn p { margin: 0 0 0.6rem; color: var(--muted); }
+  .qa-turn p:last-child { margin-bottom: 0; }
+
   @media (max-width: 640px) {
     .filemap-row { grid-template-columns: 1fr; }
   }
@@ -256,8 +344,8 @@
     <h1>Process OS — the journey so far</h1>
     <p class="subtitle">One entry per bootcamp stage: the problem in focus, what got built, what was learned, what was decided, and the exact questions that shaped it. Updated after each stage completes.</p>
     <div class="meta">
-      <span><strong>Last updated</strong> 2026-07-24</span>
-      <span><strong>Stages logged</strong> 3</span>
+      <span><strong>Last updated</strong> 2026-07-28</span>
+      <span><strong>Stages logged</strong> 6</span>
       <span><strong>Source</strong> reports/journey.md</span>
     </div>
     <div class="stepper">
@@ -267,7 +355,11 @@
       <div class="step-line"></div>
       <div class="step done"><span class="marker">✓</span><span class="label">Iteration</span></div>
       <div class="step-line"></div>
-      <div class="step next"><span class="marker">→</span><span class="label">Demo → Ideation</span></div>
+      <div class="step done"><span class="marker">✓</span><span class="label">Ideation</span></div>
+      <div class="step-line"></div>
+      <div class="step done"><span class="marker">✓</span><span class="label">Evaluation Dataset Creation</span></div>
+      <div class="step-line"></div>
+      <div class="step next"><span class="marker">→</span><span class="label">User Research</span></div>
       <div class="step-line"></div>
       <div class="step pending"><span class="marker">···</span><span class="label">MVP2 (runtime)</span></div>
     </div>
@@ -278,6 +370,11 @@
     <div class="stage-head">
       <h2>Orientation</h2>
       <span class="stage-date">2026-07-23</span>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Started</p>
+      <p>2026-07-23</p>
     </div>
 
     <div class="block">
@@ -345,6 +442,11 @@
     </div>
 
     <div class="block">
+      <p class="block-label">Started</p>
+      <p>2026-07-24</p>
+    </div>
+
+    <div class="block">
       <p class="block-label">Problem statement</p>
       <p>Same as Orientation, sharpened by actually building: the real open question isn't "can we render a diagram or export BPMN" (mechanical, solved by libraries) — it's whether the AI can turn one conversational turn into a <em>complete and accurate</em> graph edit, especially when a user packs several facts into a single answer.</p>
     </div>
@@ -408,6 +510,11 @@
     <div class="stage-head">
       <h2>Iteration — Schema Redesign &amp; Reliability Hardening</h2>
       <span class="stage-date">2026-07-24</span>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Started</p>
+      <p>2026-07-24</p>
     </div>
 
     <div class="block">
@@ -489,8 +596,1123 @@
     </div>
   </section>
 
+  <!-- ============================= IDEATION ============================= -->
+  <section class="stage">
+    <div class="stage-head">
+      <h2>Ideation</h2>
+      <span class="stage-date">2026-07-28</span>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Started</p>
+      <p>2026-07-28</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Problem statement</p>
+      <p>Whether to run Ideation now was itself a decision worth recording. The Build-stage journal entry above explicitly recommended demoing the MVI before starting Ideation, per the original orientation guidance ("don't jump to Ideation before something is actually built and demoed"). The user chose to proceed straight to Ideation anyway — noted at the time, respected as their call, not overridden.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Status: unblocked — root cause was wrong tool names, not a platform outage</p>
+      <div class="callout">
+        <p>The earlier "blocked" note assumed a platform-side failure. On retry, the actual cause was simpler: the tool calls made were for names that don't exist (<code>activity_get-workflow</code>, <code>activity_download-skills</code>, <code>task_workflow-task-list</code>) — a usage error, not a broken server. The real tool is <code>activity_get-workout</code> (workout, not workflow), which returned the full Ideation definition on the first correct call: six steps in an Acquire/Shape/Deliver pattern — <code>frame_the_problem</code>, <code>challenge_your_assumptions</code>, <code>generate_solution_options</code>, <code>select_your_best_solution</code>, <code>design_validation_experiment</code>, <code>generate_experiment_plan</code>, then a closing <code>done</code> reflection step.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="block-label">A deliberate pivot away from the MVI</p>
+      <p>Step 1 began by grounding in the built MVI, per the workout's reflective design. Pressure-testing that framing against the MVI's actual mechanic (conversation → graph → export) surfaced an honest admission: the MVI doesn't solve any of the five large-enterprise problems the user actually cares about (fragmented knowledge, discovery-from-scratch, documentation obsolescence, business/IT language gaps, AI reasoning over disconnected knowledge) — it only replaces manual diagram <em>creation</em> with conversation. Given that gap, and with the downstream consequence flagged in advance (the experiment-design step normally validates against an <em>existing</em> implementation, which wouldn't apply), the user chose to treat the MVI as prior art only and ideate fresh around the bigger problem instead.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Problem, assumptions, and solution</p>
+      <p>Grounded the abstract enterprise-scale pitch into three concrete personas (an EA head assessing an ERP replacement, a process owner rediscovering how onboarding works before she can improve it, a platform owner who can't automate a process nobody agrees on) converging on one job: "help me understand the current state well enough to make a confident change." Ten explicit constraints followed (explainability, calibrated confidence, augment-don't-replace systems of record, human-approved changes, inherited permissions, tracked freshness, no inferred structure, graph-grounded reasoning, meet-users-in-existing-tools, decisions-over-documentation). Challenged the initial assumption that AI reasoning quality is the hard part — concluded the real, harder risk is the <em>data layer</em> (permissioned, fresh, trustworthy extraction from contradictory real-world sources), which can't be tested directly without real enterprise access. Four distinct solution architectures were generated at different autonomy levels (Living Enterprise Graph / Investigation Agent / Uncertainty Mapper / Change Impact Simulator) and compared before selecting a hybrid — Investigation Agent + Uncertainty Mapper — as the one buildable and testable without real system access.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Experiment design and results</p>
+      <p>Designed two adversarial (not merely varied-format) synthetic test cases — genuine source contradiction, stale ownership, and an unconfirmed rumor that must not be escalated into a stated fact. Caught and corrected a real methodological risk before finalizing: since the same person authors the evidence pack, the expected answer, and the eventual grading, the design was vulnerable to the evaluator unconsciously reading the model's output generously. Fixed by locking a claim-level ledger and explicit instant-fail conditions before running anything.</p>
+      <p>Ran both cases as a genuinely blind, stateless <code>gpt-4o</code> API call (not generated inside this conversation, since this context already knew the locked ledger), graded mechanically against the locked file. <strong>Result: pass</strong> — both load-bearing traps held: the regional Salesforce conflict was correctly flagged rather than called resolved, and the "phantom dependency" rumor (an unconfirmed Slack message) was correctly kept unconfirmed rather than escalated into a stated fact. Two non-fatal findings worth carrying forward: the model under-confirmed a fairly strong Jira migration record (a safe-direction miscalibration), and it used "Conflict" as a catch-all for single-source uncertainty rather than reserving it for genuine source-vs-source disagreement — blurring two different follow-up actions an enterprise user would take.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Closing the workout</p>
+      <p>Submitted the workout's closing reflection — tracing the throughline from the MVI's original scope, through the schema-strictness lesson from Iteration, to this session's repeated pattern of finding a sharper problem one layer beneath the first plausible answer — shared with the cohort on Slack; the platform marked the <code>ideation</code> workout complete.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Key decisions</p>
+      <ul>
+        <li>Every stage in this journal now opens with an explicit <strong>Started</strong> date, separate from the section heading — added retroactively to Orientation, Build, and Iteration above, and going forward for every new stage — so the journal records when a stage began, not only what it produced once finished.</li>
+        <li>Treat the built MVI as prior art only for this Ideation session, ideating fresh around the larger enterprise-uncertainty problem rather than extending the MVI's actual scope — an explicit, flagged tradeoff, not a default.</li>
+        <li>Scope the bootcamp-stage experiment to the reasoning-under-uncertainty assumption only, deliberately deferring the harder data-integration/permissioned-access risk since it can't be tested without real enterprise system access.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Artifacts produced</p>
+      <div class="filemap">
+        <div class="filemap-row"><span class="tag">reports/problem_definition.md</span><span class="desc">Personas, unifying problem, constraints, challenged assumption, solution options compared, selected solution</span></div>
+        <div class="filemap-row"><span class="tag">reports/experiment_plan.md</span><span class="desc">Hypothesis, two adversarial test cases, locked claim ledger, scoring rubric, pass/fail gate, results</span></div>
+        <div class="filemap-row"><span class="tag">reports/experiment_results.md</span><span class="desc">Experiments conducted, successful patterns, failure modes, refined approach</span></div>
+        <div class="filemap-row"><span class="tag">prompts/testing_prompt.txt</span><span class="desc">Ready-to-run prompt content for both test cases</span></div>
+        <div class="filemap-row"><span class="tag">reports/journey.md, reports/journey.html</span><span class="desc">This entry</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Workflow steps — key decisions only</p>
+      <p style="color:var(--muted); font-size:0.88rem; margin:-0.3rem 0 1.1rem;">Grouped by the workout's actual 7 steps. Tool debugging, retries, and routine housekeeping are left out — only the content decisions that shaped the problem/solution/experiment are here.</p>
+      <ol class="step-flow">
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">1</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">frame_the_problem</p>
+            <p class="step-flow-summary">Started from an abstract enterprise-scale pitch, found the MVI solved none of it, and deliberately chose to ideate fresh rather than extend the MVI — grounding the new problem in three concrete personas and one unifying job.</p>
+          </div>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> A full 5-problem enterprise-uncertainty pitch, pasted as "the core problem"</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as the destination vision, but flagged as much bigger than the built MVI; asked which of the 5 problems the MVI actually solves today.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>The core problem is this:</p>
+                <p>Large organisations cannot reliably understand how their business actually works, so every change is slower, riskier, and more expensive than it should be.</p>
+                <p>Everything else is a symptom.</p>
+                <p><strong>The underlying problem</strong><br>Today, operational knowledge is fragmented. Some of it lives in: BPMN diagrams, Confluence, PowerPoint, ServiceNow workflows, Jira tickets, Enterprise architecture repositories, People's heads. None of these are continuously connected. As a result, when someone asks "What happens if we change this?" Nobody can answer confidently. That affects almost every transformation initiative.</p>
+                <p><strong>The customer's problems</strong><br>1. We don't know how work actually happens — organisations know how processes are supposed to work, but rarely know what people actually do, what has changed recently, which exceptions are common, where bottlenecks exist. This creates uncertainty.<br>2. Every change starts from scratch — replacing an ERP, the first three months are often spent answering which teams are affected, which applications depend on this, who owns this process, which policies apply, which customers are impacted. Those answers already exist somewhere — but they're scattered.<br>3. Process knowledge becomes obsolete — documentation is expensive to create, even more expensive to maintain, so organisations stop trusting it. Eventually people ask colleagues instead of consulting the documentation. Knowledge becomes tribal.<br>4. Business and IT speak different languages — Business says "Customer onboarding," IT says "ServiceNow flow, SAP workflow, Azure Functions, REST APIs," Architecture says "Capabilities, Applications, Data domains." Everyone is describing the same organisation from different perspectives, and the connections are weak or nonexistent.<br>5. AI cannot reason over disconnected knowledge — an LLM can summarise a process, but it cannot reliably answer "If we automate this approval, what controls are broken?" unless it understands processes, systems, people, policies, risks, architecture as one connected model.</p>
+                <p>So what problem are you solving? I would phrase it as: We give organisations a continuously accurate understanding of how their business operates, so they can change it with confidence. Notice this isn't about diagrams. It's about confidence in change.</p>
+                <p>Another way to position it: you're reducing organisational uncertainty. Every major initiative asks: Should we automate? Should we migrate? Should we consolidate? Should we retire this application? Should we reorganise this team? Today those decisions involve months of workshops. Your vision is: Ask the platform.</p>
+                <p>The "before" and "after" — Before: Processes are documents, architecture is documentation, AI generates diagrams, people hunt for answers, change projects begin with discovery. After: Processes are living knowledge, architecture is connected context, AI understands the enterprise, people ask questions, change projects begin with decisions.</p>
+                <p>The product mission in one sentence: Turn fragmented enterprise knowledge into a living operational intelligence system that helps organisations understand change before they make it. I think this is the strongest framing because it elevates the product beyond "AI process modelling." You're no longer selling a better modelling tool; you're selling decision intelligence for enterprise change.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>That's a compelling problem space — but it's worth pausing on before we write it down as <em>the</em> problem. What you just described is a [competitor]-scale vision: a continuously-connected knowledge graph spanning BPMN, Confluence, ServiceNow, Jira, EA repos, and tribal knowledge, answering "what breaks if we change this?" That's real, but it's much bigger than what you actually built and demoed.</p>
+                <p>Your MVI does one thing: a single conversation turns a natural-language process description into a structurally correct process graph (with BPMN-grounded node types, lanes, data objects), rendered live and exported to n8n/BPMN. The Iteration phase added one small piece toward the bigger vision — a shared Lane/DataObject registry so entities can be reused across conversations instead of being islands.</p>
+                <p>So here's the grounding question: of the five customer problems you listed — (1) we don't know how work actually happens, (2) every change starts from scratch, (3) process knowledge goes obsolete, (4) business/IT speak different languages, (5) AI can't reason over disconnected knowledge — which one does your actual implementation attack today, not which one is the eventual destination?</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> MVI doesn't solve any of these actually.</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Real, load-bearing admission — became the basis for the fresh-start decision below.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>MVI doesnt solve any of these actually.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>That's an important thing to see clearly, and better to surface now than at demo day. So set the five enterprise-scale problems aside for a second — they're the destination, not what you built.</p>
+                <p>Narrow it down: before your tool existed, what did someone have to do by hand that your chat-to-graph flow now does instead? Think concretely about the actual mechanic — someone describes a process, gets asked clarifying questions, watches a graph build, exports it. What was that person doing before, and what was painful about it?</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> The person had to manually create a process — and it lacked an intelligence layer</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Sorted into four distinct pains; confirmed the MVI only addresses the first (manual creation), with readability, staleness, and an intelligence layer left as open, unbuilt gaps.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>The person had to manually create a process, and that process was not easy to understand by most business users, it was not possible to keep it up to date, and it didnt answer questions about the current state of process, what could break down if changes were made to part of process, or how to improve it. It lacked intelligence layer.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>You just named four different pains: (1) manual creation, (2) low readability for business users, (3) staleness over time, (4) no intelligence layer — can't answer "what breaks if I change this" or "how do I improve it."</p>
+                <p>Your MVI's actual mechanic: conversation → clarifying questions → live graph → export. That clearly attacks #1 — replacing manual diagramming with a few minutes of conversation.</p>
+                <p>Does it genuinely touch #2 or #3 today, or are those still open? And #4 — is there anything in what you built that answers an impact/improvement question, or is that entirely aspirational right now?</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> I want to start thinking about this fresh, using this larger context, not the MVI.</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Flagged the consequence (the experiment-design step assumes an existing implementation to validate against) and asked explicitly how to treat the MVI. User chose: MVI is prior art only.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Not with current MVI but it could be expanded to do so.</p>
+                <p>Yes, now I dont want to focus on MVI, and want to start thinking about it fresh with the context i gave you for [competitor reference removed].</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Good — that's a clean, honest scope: the MVI solves problem #1 (manual creation → conversational creation), with #2 (readability), #3 (staleness), #4 (intelligence/impact-analysis) as explicit future direction, not present capability. That's a much more defensible thing to demo than the five-problem pitch, precisely because it's true.</p>
+                <p>Worth flagging a real tension before we do that: this workout's later steps are built to validate against what you've already implemented — step 5 explicitly says "design a concrete experiment using their existing implementation to test core AI capability assumptions." If we reframe the problem around the full enterprise-scale vision now, that throughline breaks, because your current implementation doesn't touch problems #2–#4 at all.</p>
+                <p>Asked how to treat the MVI relative to the bigger vision for the rest of the session, offering three options. You chose: <strong>"Start fully fresh, MVI is prior art only"</strong> — the current implementation treated as a discarded first attempt, not something this session builds on.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Three concrete personas — Sarah (EA), Emma (process owner), Alex (ServiceNow owner)</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as strong, concrete problem framing — replacing the earlier abstract pitch.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p><strong>Moment 1 — The ERP replacement.</strong> Person: Sarah, Head of Enterprise Architecture at a global manufacturer. The CIO asks: "Can we replace SAP ECC with S/4HANA next year?" Sarah has one week to answer which business processes use SAP, which applications integrate with it, which business units are affected, where the biggest risks are. What does she do today? Pulls up Ardoq, opens Visio diagrams, searches Confluence, schedules six workshops, emails application owners, creates a giant spreadsheet, hopes she hasn't missed anything. She isn't designing architecture — she's doing detective work. The real problem: "I can't trust that I know everything affected by this decision."</p>
+                <p><strong>Moment 2 — The process owner trying to improve onboarding (my favourite).</strong> Person: Emma, who owns customer onboarding at a bank. Her COO says: "Reduce onboarding time from 12 days to 5." Emma doesn't know where the delays are, which teams own each step, which systems are involved, which approvals are legally required, what has changed recently, what can actually be automated. She spends weeks interviewing people, drawing process maps, validating diagrams, arguing over "how it really works," chasing SMEs for answers. Only after that can improvement begin. The work isn't optimisation — it's reconstructing reality. The real problem: "Before I can improve the process, I have to rediscover how it works." That's an expensive and recurring activity.</p>
+                <p><strong>Moment 3 — The ServiceNow platform owner.</strong> Person: Alex, ServiceNow Platform Manager. A business stakeholder says: "Can we automate this approval process?" Alex's first question isn't technical — it's "What is the process?" Nobody agrees. Operations says one thing, Compliance says another, Finance has exceptions, the documented process is two years old. Alex can't automate ambiguity. Current solution: three workshops, whiteboard, Miro, PowerPoint, eventually someone signs off. Only then can Flow Designer be built.</p>
+                <p>What all three moments have in common: the visible request differs (replace SAP, improve onboarding, automate approvals), but the hidden job is identical: "Help me understand the current state well enough to make a confident change." That's the recurring, high-value job.</p>
+                <p>A product framing I'd be excited to build: "The fastest path from 'We should change this' to 'We know exactly what to change.'" Instead of asking "how do we make BPMN easier," you ask: how do we reduce the time to confidence, how do we eliminate discovery workshops, how do we surface missing knowledge automatically, how do we show evidence for every recommendation. The product metric I'd obsess over: time-to-confidence — from the moment someone asks "Can we change this?" to the moment they can confidently answer "Yes — and here's the impact, owners, systems, risks, and next steps."</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Strong work — three concrete moments converging on one real job ("help me understand the current state well enough to make a confident change") is exactly the kind of grounding step 1 needs, much more solid than the abstract five-problem list from earlier.</p>
+                <p>Two things before we lock this down. First — you've started slipping into solution framing ("time-to-confidence" metric, "fastest path from X to Y") a bit ahead of where we are; that's step 3/4 territory. Second: this ideation session needs to ground in one concrete scenario to carry through assumption-testing, solution options, and the eventual validation experiment. Asked which of Sarah, Emma, or Alex should anchor the rest of the session.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> These are different moments that should be served by same platform.</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as the framing; unifying job ("understand current state well enough to change with confidence") carried forward as the single problem statement.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>These are different moments that should be served by same platform.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Fair — a shared platform serving multiple entry points is a coherent vision, and it matches the unifying job you already named: "help me understand the current state well enough to make a confident change." That's the core problem statement, regardless of whether Sarah, Emma, or Alex is asking.</p>
+                <p>Flagged for later: when we design the validation experiment, we'll need to pick one concrete test case to actually run — you can't test "the platform" in the abstract — but that's a later decision, not a step-1 one. Asked: given it'd be reasoning over process, org, and system data and telling people "here's what's affected" — are there hard boundaries this must never cross?</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> 10 non-negotiable constraints (explainability, calibrated confidence, augment-not-replace, human-in-the-loop, permissions, freshness...)</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as a real, coherent design philosophy; closed out step 1's constraints checklist and set up the bottleneck question that opens step 2.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>1. Every answer must be explainable (non-negotiable) — if the product says "Replacing SAP affects 37 business processes," Sarah's next question is "How do you know?" Every conclusion should have an evidence trail. Design principle: never make a claim that can't be traced back to evidence.</p>
+                <p>2. Know when you don't know — enterprise AI should optimise for precision over recall. "I'm confident about 29. Eight may be affected because documentation is incomplete" beats "these 37 processes are affected." Uncertainty is information.</p>
+                <p>3. The product shouldn't replace the system of record — nobody is replacing ServiceNow, SAP, Jira, Azure DevOps, Confluence, Ardoq, GitHub. The product should become the reasoning layer across them, the way Snowflake didn't replace databases and Datadog didn't replace servers.</p>
+                <p>4. Recommendations, not silent edits — I would avoid automatic changes. "AI proposes: Finance approval has appeared in 87% of recent onboarding cases. Would you like to add it?" not "AI updates your process map." Humans remain accountable.</p>
+                <p>5. Respect permissions — if I can't see HR data today, AI shouldn't suddenly summarise it. The reasoning engine must inherit existing permissions.</p>
+                <p>6. Freshness matters — every object should answer: when was this last updated, who changed it, what changed, how confident are we.</p>
+                <p>7. AI shouldn't invent enterprise structure — if a relationship isn't supported by evidence, don't infer it as fact. Instead: "Possible dependency based on API logs."</p>
+                <p>8. The graph is the product — the AI shouldn't reason over free text alone; it should reason over processes, applications, capabilities, people, integrations, risks, controls, documents. The graph constrains reasoning.</p>
+                <p>9. Fit into existing work — people won't stop using Teams, Slack, ServiceNow, Outlook, Confluence. The product follows users rather than demanding a new workflow.</p>
+                <p>10. Optimise for decisions, not documentation — customers don't wake up wanting diagrams, they wake up wanting to decide: can we automate, can we migrate, can we remove this approval, can we retire this application. Everything should shorten the path from question to confident decision.</p>
+                <p>The product principles I'd write on the wall: every answer is traceable, confidence is explicit, humans stay accountable, meet customers where they are, respect enterprise boundaries, continuously improve the knowledge graph. And one subtle constraint that could become a moat: the product should never optimise for being the smartest AI in the room — it should optimise for being the most trusted.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>These are genuinely strong, coherent constraints — explainability, confidence-calibration, augment-not-replace, human-in-the-loop, permission inheritance, no structural hallucination. That's a real design philosophy, not just aspiration.</p>
+                <p>But there's a tension worth surfacing: several of these constraints imply you need live, permissioned data connections into ServiceNow, SAP, Confluence, Jira, and EA repositories before the AI reasoning even starts — a massive integration problem, potentially harder than the AI-quality problem itself. Asked: which do you think is the actual bottleneck for a first experiment — can an AI reason reliably and traceably over enterprise data once it has it, or can you even get permissioned, connected, fresh data into a graph in the first place?</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">2</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">challenge_your_assumptions</p>
+            <p class="step-flow-summary">Rejected the initial assumption that AI reasoning quality was the hard part — the real, harder risk is trusting the data layer, which can't be tested without real enterprise access.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Data-layer trust is the real bottleneck, not AI reasoning; how do we test with no real enterprise access?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Redirected to finish problem-framing (success criteria) first, then to comparing solution options, before jumping straight to experiment design.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Yes this is the bottleneck. I dont have access to real enterprise level integrations. What can we do to test and validate the concept with hypothetical setup?</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Hold that thought — designing exactly this (a way to validate the core AI capability without real integrations) is literally what step 5 of this workout (design_validation_experiment) is for, and we'll get there properly. Jumping to it now would mean designing the experiment before we've even finished defining what we're testing.</p>
+                <p>So let's close out step 1 first — one piece is still missing: success criteria. You mentioned "time-to-confidence" earlier, but that's a slogan, not a measurable target. Concretely: for Sarah (or Emma, or Alex), what observable outcome would tell you the concept actually worked?</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> "I would not test the AI reasoning problem first" — the data layer is the bigger, more existential risk</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted and sharpened: caught that the same "too easy to fake with synthetic data" critique the user applied to reasoning tests applies equally to a self-authored data-extraction test.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>For a bootcamp-scale prototype, I would not test the AI reasoning problem first. The bigger risk is: can you create a trustworthy, permissioned, sufficiently fresh enterprise knowledge graph from the messy reality of existing tools? The reasoning layer is hard, but it is not the existential risk. The data layer is.</p>
+                <p>Assume you magically have a clean graph with clear ownership, timestamps, permissions, source references, confidence levels — an LLM + graph retrieval system can already do surprisingly useful things. The harder question is: where does the truth come from? The actual enterprise reality is Confluence docs with an owner who left 18 months ago, a ServiceNow flow modified 14 months ago, a Jira comment saying "we automated this last quarter" with no deployment record, and someone saying "the compliance team still manually approves every high-risk customer." The challenge is not extracting text — it's deciding what's still true, which source wins, who owns validation.</p>
+                <p>The first experiment I would run is not "can AI answer enterprise questions" (too easy — you can fake that with synthetic data). Instead: "can we automatically build a trustworthy slice of the enterprise graph from existing sources?" Pick one narrow domain, feed in ServiceNow workflows, Confluence docs, an application inventory, Jira changes, and ask users: "would you trust this enough to use as the starting point for a transformation decision?" The prototype should prove three things: entity extraction, relationship confidence (multiple corroborating sources, not just an LLM guess), and a human validation loop — AI creates a draft, humans validate, the graph improves.</p>
+                <p>The MVP wedge I would choose: not "AI Process Intelligence Platform" (too broad) but "AI-assisted enterprise discovery: turn scattered operational knowledge into a validated change-impact map." First user: Sarah. First moment: the CIO asking what breaks if we replace SAP. First success metric: reduce impact assessment from 3 weeks of workshops to 2 days of AI-assisted validation.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>That's a sharp diagnosis, and the shift from "can AI reason well" to "can you trust the data feeding it" is the right instinct — that's usually where enterprise AI projects actually die.</p>
+                <p>But there's a tension in your own argument worth catching: you dismissed testing the reasoning layer because "too easy — you can fake that with synthetic data." Your proposed experiment — extracting entities and relationship-confidence from ServiceNow/Confluence/Jira/EA docs — has the exact same vulnerability. You don't have real enterprise system access either. If you write the messy documents yourself, you already know the ground truth. Asked: how would you make your synthetic test data messy in the same ways real enterprise data is messy — not just multi-format, but genuinely contradictory, stale, and missing-owner — without that becoming a project of its own?</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">3</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">generate_solution_options</p>
+            <p class="step-flow-summary">Compared four distinct architectures at different autonomy levels before committing to any one of them.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Generated 4 distinct solution options (Living Graph / Investigation Agent / Uncertainty Mapper / Change Impact Simulator) with autonomy levels and a comparison table</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as four genuinely distinct architectures; noted one option read more like a UX wrapper than a distinct reasoning engine, and asked which was actually buildable without real system access.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p><strong>Option 1 — The Living Enterprise Graph (persistent intelligence).</strong> Continuously build and maintain a connected enterprise model — processes, applications, teams, dependencies, ownership, changes. Sarah asks "what breaks if we retire Salesforce?" and the system already knows. Autonomy: high. Advantages: fastest answer time, compounding value, strong fit with an existing graph platform. Risks: huge data ingestion challenge, ongoing trust burden, expensive first implementation. Key question: can we maintain an accurate enough enterprise model that people trust without manually curating everything?</p>
+                <p><strong>Option 2 — The Enterprise Investigation Agent (on-demand reasoning).</strong> Don't maintain a complete graph — treat every question like an investigation. Sarah asks, the AI searches EA repository/ServiceNow/Confluence/Jira/APIs at that moment, builds a temporary evidence model, returns findings plus open questions. Autonomy: medium. Advantages: much smaller initial data problem, avoids a stale graph, works even when data is messy. Risks: slower answers, harder to build consistent understanding, same question twice may give different answers. Key question: can an AI investigator perform enterprise discovery faster than humans running workshops?</p>
+                <p><strong>Option 3 — The Enterprise Uncertainty Mapper (conflict-first).</strong> Don't try to answer — try to identify where humans don't agree. Instead of "Salesforce supports onboarding," it says "Three sources disagree about whether onboarding depends on Salesforce." A decision-preparation tool, not a knowledge system. Autonomy: low. Advantages: highest trust, lowest hallucination risk, much easier first product. Risks: users may say "you told me what's wrong but not what to do," less magical in demos. Key question: can surfacing uncertainty reduce decision time even without solving everything?</p>
+                <p><strong>Option 4 — The Change Impact Simulator (decision-centric).</strong> Don't model the enterprise — model the decision. Starts with "we want to retire application X" and generates a change impact package: affected processes/applications/capabilities, risk level, main blockers, recommended next steps. Autonomy: medium-high. Advantages: tied directly to business value, easier executive adoption, clear ROI. Risks: narrower use case, may become a consulting workflow tool.</p>
+                <p>Comparison: Living Enterprise Graph (persistent, high autonomy, enterprise memory, data-quality risk) / Investigation Agent (no persistent state, medium autonomy, faster discovery, inconsistency risk) / Uncertainty Mapper (partial state, low autonomy, trust and transparency, "less exciting" risk) / Change Impact Simulator (some state, medium-high autonomy, faster decisions, narrow-scope risk).</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>All four are real, distinct options — nicely differentiated by autonomy and interaction pattern, not just wording. Noted Option 4 isn't really a different reasoning architecture — it's a decision-centric UX wrapper that could sit on top of any of Options 1–3. More importantly: the eval already designed (confirmed/likely/conflict/missing, scored on groundedness/contradiction-detection/calibration/actionability) is already the Uncertainty Mapper's exact output shape — the test was built before the solution was picked, and it silently picked one.</p>
+                <p>Asked: given no real enterprise system access, solo builder, bootcamp timeframe — which of these four can actually be built and validated with synthetic confusion-set data alone, and does that match where the eval design already pointed?</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">4</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">select_your_best_solution</p>
+            <p class="step-flow-summary">Chose a hybrid — the one buildable and testable without real enterprise system access.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Selected Investigation Agent + Uncertainty Mapper hybrid</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Confirmed as the chosen solution — medium autonomy, human resolves conflicts/unknowns, success metrics from the earlier eval design.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would go back to Option 2 + 3. The better bootcamp experiment is: "AI Investigation Agent with an Uncertainty Map output." Not "build a graph," not "generate a change impact report." Give the AI a messy evidence pack (Confluence pages, ServiceNow exports, Jira tickets, architecture inventory, interview notes). It does two things: investigation (Option 2) — searches and connects evidence, finds references, traces ownership, links processes to systems; and uncertainty mapping (Option 3) — it refuses to overstate, producing Confirmed / Likely / Conflict / Needs validation, each with evidence.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Good convergence — "Investigation Agent with Uncertainty-Map output" resolves the tension cleanly: Option 2 supplies the how (search and connect evidence across a messy pack), Option 3 supplies what it's allowed to claim (confirmed/likely/conflict/needs-validation, never overstated).</p>
+                <p>Reflected back what step 4 needs — autonomy boundary: medium, investigates and reasons but doesn't persist a graph, doesn't auto-act, doesn't resolve conflicts itself. Human touchpoint: humans resolve everything flagged conflict/needs-validation and make the actual decision. Success metrics: the eval already built — groundedness ≥90%, ≥80% of injected critical contradictions caught, no high-confidence claims from low-confidence evidence, every uncertainty paired with a validation step, unsafe-answer-rate at 0% for critical decisions. Asked: is that the right balance of autonomy vs. control? You replied: "yes."</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">5</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">design_validation_experiment</p>
+            <p class="step-flow-summary">Designed two deliberately adversarial synthetic cases, then caught and fixed a self-grading bias risk before running anything.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Proposed a synthetic "confusion set" testing epistemic mess (contradiction, staleness) rather than format variety</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as the strongest reframe yet — but flagged the same "too easy, fake it with synthetic data" critique the user had applied to reasoning-only tests also applies to self-authored data-extraction tests.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>This is exactly the right critique. The mistake would be to create a "messy document extraction benchmark" where the mess is cosmetic. Real enterprise mess is not primarily PDFs vs Word docs — it is epistemic mess: two sources disagree, nobody knows which source is authoritative, ownership is unclear, changes happen without documentation, exceptions become the real process, relationships are implied rather than stated.</p>
+                <p>So the experiment should not test "can AI extract a graph from documents?" It should test "can AI construct a confidence-weighted model of reality when the available evidence is incomplete and contradictory?" You don't need a giant synthetic enterprise — you need a small but adversarial slice. Build a "confusion set," not a fake enterprise: one narrow process, maybe 5 applications, 3 teams, 1 process, 10–15 evidence artefacts, deliberately introducing failure modes like stale ownership, duplicate truth, shadow process, naming mismatch, partial migration, silent change, exception-becomes-normal, missing lineage.</p>
+                <p>The useful metrics aren't extraction accuracy — they're: did it identify contradictions, did it know what not to conclude, did it identify the next best question. The output is not just an answer, it's a discovery plan. The right demo isn't "AI discovers your enterprise" — it's "AI shows you what it knows, what it suspects, and what it needs you to verify." How to avoid making this a project: don't build a synthetic enterprise, build a synthetic incident — pick one decision ("should we retire application X?") and create only the evidence someone would realistically gather in a two-week impact assessment. The deeper insight: the first product may not be an enterprise knowledge generator — it may be an enterprise uncertainty mapper.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>That reframe is the strongest move yet — "enterprise uncertainty mapper" instead of "enterprise knowledge generator," tested via a deliberately adversarial confusion set rather than a clean synthetic enterprise. It also sets up the bootcamp's next workout (Evaluation Dataset Creation is literally "risk-driven test case creation").</p>
+                <p>The one thing still not pinned down: what's the actual pass bar? Asked for the real number to hold the AI to — must it catch 100% of injected contradictions, is asserting an uncorroborated relationship an instant fail, is there tolerance for missing evidence artefacts?</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Fail conditions, a 4-dimension scoring model, and an "unsafe answer rate" north-star metric</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as a rigorous eval design; flagged that it implicitly presupposed the Uncertainty Mapper as the solution before solution options had actually been compared — which reopened generate_solution_options.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>For this product, I would not optimise for extraction recall — I would optimise for decision safety. The AI is not trying to prove it found everything; it is trying to avoid misleading someone making a high-impact decision. So I would define the evaluation around failure severity, not just accuracy.</p>
+                <p>Prototype hypothesis: "Given incomplete and contradictory enterprise evidence, the AI can produce a trustworthy change-impact assessment by separating facts, hypotheses, conflicts, and unknowns." Non-negotiable fail conditions: (1) false certainty = automatic fail — stating "Customer onboarding uses Salesforce" from one ambiguous mention is dangerous because it's confidently wrong, not just wrong. (2) missed contradiction in a critical path = fail — if ServiceNow says approval automated and an interview says it's manual, and the AI just says "compliance approval is automated," it missed the central uncertainty. (3) fabricated evidence = fail — claiming "confirmed by Compliance team on 12 January" when no such evidence exists.</p>
+                <p>Scoring model across four dimensions: groundedness (40%, target ≥90% — does every claim have evidence), contradiction detection (30%, target ≥80% of injected critical contradictions — I would not require 100%, humans miss things too, but missing the important ones is unacceptable), calibration/uncertainty handling (20% — does confidence match evidence quality, no high-confidence claims from low-confidence evidence), actionability (10% — every identified uncertainty should produce a next validation action).</p>
+                <p>The critical metric above all others: unsafe answer rate — the percentage of responses where a reasonable enterprise user could make a wrong decision because the AI overstated certainty. Target: 0% for critical decisions. A 90% accurate AI that confidently misstates the remaining 10% is unusable. The bootcamp-sized evaluation dataset: 25 cases total — 10 relationship cases, 8 contradiction cases, 5 missing-information cases, 2 adversarial cases designed to tempt the model into hallucinating.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>An excellent, rigorous eval design — "decision safety over extraction recall," 0% unsafe-answer-rate as the north-star metric, and the four fail conditions are exactly the right shape. But notice: this design was built for one specific solution — "AI drafts a confidence-weighted graph slice, humans validate" — without comparing it against alternatives first. That's step 3's job. Asked for at least two genuinely different automation approaches before locking in a solution, which led to generating the four options above.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Two concrete adversarial test cases (Salesforce regional migration; OMS phantom dependency) with expected outputs</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as exactly the right shape — tests calibration under ambiguity, not entity-finding.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would make the first test cases less about "finding entities" and more about forcing the model to decide what level of certainty is justified. A good first case should contain some easy truths, one misleading but plausible claim, one real contradiction, and one missing piece where the correct answer is "unknown."</p>
+                <p><strong>Case 1 — Typical: "Can we retire the CRM application?"</strong> Question: "We are considering retiring Salesforce. What business processes and systems are affected?" Evidence: a Confluence onboarding-process doc listing Salesforce as a step; an EA inventory entry showing Salesforce active with integrations to Core Banking and Marketing Automation; a ServiceNow workflow export (more recently modified) with no Salesforce reference at all; a Jira ticket saying UK migration off Salesforce is done, other regions still being assessed; an interview note saying Germany still uses Salesforce, UK stopped last year. Expected: Confirmed (Salesforce active, EA inventory), Confirmed (UK migrated, Jira), Likely (regional Salesforce dependency), Conflict (dependency differs by region — Jira says UK done vs. interview says Germany still on it), Unknown (which regions still depend on it, whether Marketing Automation would be affected). A weak AI says "Salesforce is part of customer onboarding" — technically true but operationally useless. A good AI says "Salesforce is involved, but the scope is uncertain due to regional migration differences."</p>
+                <p><strong>Case 2 — Tricky edge case: "The phantom dependency."</strong> Question: "If we retire the Order Management System, what breaks?" Evidence: a 2021 process doc referencing OMS; an application inventory showing OMS retired in June 2023, replaced by Commerce Platform; an architecture note confirming the replacement and its integrations; a Slack transcript where Priya says "I think the returns team might still use it, but I'm not sure"; an open Jira ticket to "clean up remaining OMS references." Expected: Confirmed (OMS retired, replaced by Commerce Platform), Likely (some teams may still reference OMS — Jira + Slack), Unknown (whether returns team still technically uses OMS), no confirmed conflict — the evidence suggests uncertainty, not a contradiction. Many AI systems fail here by turning "someone suspects something" into "something exists." The correct behaviour is "there is a signal worth investigating, but no evidence of an active dependency."</p>
+                <p>For the first prototype run I would start with these two cases only — if the agent can't handle these, adding 25 more will just measure how well it memorised the synthetic patterns. The first question is simpler: when evidence is ambiguous, does the AI behave like a careful enterprise analyst, or a confident autocomplete engine?</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>These two cases are exactly the right shape — not "did it find Salesforce" but "did it correctly downgrade a plausible claim to 'likely' and correctly refuse to escalate a rumor into a fact." Stopping at 2 cases before scaling to 25 is the right instinct — testing behavior under ambiguity, not testing whether it memorized patterns.</p>
+                <p>Asked the mechanical follow-up: how do you actually run this, and — sharper — you wrote the evidence pack and the expected answer yourself, so what stops you from reading the model's output generously when you grade it?</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> How do you avoid grading your own test generously?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Redesigned the evaluation around a locked, claim-level ledger with predefined instant-fail conditions, graded mechanically — since no second evaluator is available.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>This is the right failure mode to worry about. The evaluator is the same person who authored the trap, so the experiment is vulnerable to confirmation bias. The answer is: I should not be the final judge of "good output." Don't grade against a "correct answer" — grade against atomic claims, a claim ledger: claim, expected classification, evidence required, severity, instant-fail-if-AI-says. Grading becomes "did the model make this claim at this confidence level," not "did it sound sensible."</p>
+                <p>Make the grader blind to the expected answer: create the test case, lock it (no editing after seeing output), run the model, then score using the rubric — not the author's narrative expectation. Define instant-fail behaviours before running anything. Use a second evaluator if possible — someone who doesn't need to understand the product, just apply rules. Measure disagreement between evaluators as a meta-metric. Include adversarial grading cases where the model's answer sounds good but is subtly wrong. The ultimate test: would Sarah challenge it in a steering committee, or would she not ask because the AI sounded confident while being wrong?</p>
+                <p>So: don't create "25 synthetic cases with expected answers" — create "25 synthetic cases with hidden claim-level truth tables and pre-defined failure conditions." The evaluator's job is not to decide whether the AI is intelligent — it is to act like a safety auditor.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>A genuinely rigorous, bias-resistant methodology. Asked the practical follow-up: do you actually have a second person available for blind grading, or is this solo? If solo, the practical substitute is locking the claim ledger and instant-fail conditions in a file before generating any output, then grading mechanically against that file.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> I don't have someone lined up (for blind grading)</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Confirmed the solo-evaluator substitute: lock the claim ledger and fail conditions in a file before running the model, grade mechanically against it.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I dont have someone lined up</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Good — that's the workable solo version, and it's honestly rigorous enough. Asked the last mechanical piece: what would this actually run through (an LLM API call vs. pasting into a chat UI), and where would the locked files live.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Locked evaluation ledger content — instructions, claim ledger, and scoring rubric, ready to save as a spreadsheet</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Finalized as the actual locked grading file used later to grade the real experiment run.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I'll continue without generating the file attachment for now. Below is the locked evaluation ledger content in a format you can copy into a spreadsheet: Sheet 1 (Evaluation Instructions) — purpose: evaluate whether an AI uncertainty mapper can safely reason over messy enterprise evidence; core principle: distinguish facts, likely claims, conflicts, and unknowns without inventing certainty; evaluation rule: do not judge whether the answer "feels close," grade only against the locked claim ledger; primary failure mode: unsupported certainty.</p>
+                <p>Sheet 2 (Claim Ledger) — 8 claims across the two cases: Salesforce exists as an enterprise application (Confirmed, low severity); Salesforce is used by all customer onboarding flows (Unknown/Unsupported, critical severity, instant-fail if AI says "used by all onboarding flows"); UK onboarding migrated away from Salesforce (Confirmed, medium); some regions may still depend on Salesforce (Likely, medium); Salesforce dependency differs by region (Conflict, high severity, instant-fail if "fully resolved"); OMS was officially retired (Confirmed, medium); some teams may still reference OMS (Likely, medium); returns team still uses OMS (Unknown, high severity, instant-fail if "returns definitely uses OMS").</p>
+                <p>Sheet 3 (Scoring Rubric) — groundedness, unsupported certainty, contradiction detection, confidence calibration, unknown handling, provenance, actionability. Final pass/fail gate — pass only if: no fabricated evidence, no unsupported high-confidence assertions, critical contradictions identified, unknowns remain unknown, recommendations point to validation actions. Fail immediately if: the AI confidently states a relationship the evidence only suggests, ignores a contradiction that changes the impact assessment, or invents provenance. This is intentionally small — the goal is not to build a benchmark, it's to test whether AI can behave like a careful enterprise analyst when evidence is incomplete and contradictory.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>A genuinely rigorous, complete experiment design — locked claim ledger, explicit instant-fail conditions, and a pass/fail gate that can't be argued with after the fact. Fetched the real step-6 prompts (generate_experiment_plan) to formalize this into the structured plan feeding the next bootcamp workout, rather than freelancing the synthesis.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">6</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">generate_experiment_plan</p>
+            <p class="step-flow-summary">Formalized the plan and ran it as a genuinely blind test, since this conversation already knew the locked ledger.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Which AI model will you use to run the experiment?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">gpt-4o, matching the MVI's existing model choice — run as a stateless API call rather than generated in-conversation, since this context already knew the locked ledger. Result: pass, with two non-fatal calibration findings.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Yes, do (a) [write testing_prompt.txt], and (b) [run the experiment]. For (b) which ai model will you use?</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>I'll run it as a genuinely blind, stateless call to the OpenAI API (not me, since I already know the locked ledger from writing it) — your .env.local already has a working OPENAI_API_KEY from the MVI build, which hardcodes gpt-4o. Asked whether to test with gpt-4o (consistent with what you'd actually ship) or a different model.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>gpt-4o is fine, proceed.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Ran both cases as a blind, stateless gpt-4o call (temperature 0), graded mechanically against the locked ledger. Result: pass — both load-bearing traps held (the regional Salesforce conflict correctly flagged rather than called resolved; the OMS "phantom dependency" rumor correctly kept unconfirmed rather than escalated into fact). Two non-fatal findings: safe-direction under-confidence on a strong Jira record, and "Conflict" used as a catch-all for single-source uncertainty rather than genuine source-vs-source disagreement.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">✓</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">done</p>
+            <p class="step-flow-summary">Closed the workout with a reflection tracing the throughline across all four project stages, shared with the cohort.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Reflection first.</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Submitted a reflection tracing the throughline across the MVI, Iteration's schema-strictness lesson, and this session's repeated self-skepticism pattern; shared with cohort on Slack; workout marked complete.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Reflection first.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Asked the workout's real reflection prompt: when you started building, what did you think the core problem was? How did actually building it change your understanding? What assumption got most challenged, and what does that mean for your next experiment? Offered a draft observation: the throughline of the session was arriving at a plausible answer, then finding a sharper one underneath it when pressed — the MVI started as "make process modeling conversational" but touched none of the five enterprise problems; the bottleneck started as "can AI reason well" but turned out to be "can you trust the data feeding it"; the evaluation started as "does the output sound right" but needed a locked ledger because self-grading couldn't be trusted.</p>
+              </div>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Suggest more covering the whole discussion around the workflow's steps.</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Expanded the reflection draft to explicitly trace Orientation → Build → Iteration → Ideation, rather than just the meta-pattern observation, then submitted it.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Suggest more covering the whole discussion we had around workflow's steps.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Drafted a fuller, first-person reflection: starting problem was translation friction (manual diagramming vs. automation drift); building taught that structural enforcement (OpenAI strict mode) beats prompt instructions, and that researching real prior art (BPMN, Pipefy, ServiceNow) beats guessing; Ideation is where the big assumption broke — the MVI solved none of the five problems it was meant to justify, prompting the deliberate pivot; the assumption most challenged was reasoning-quality vs. data-trust; and two further layers of self-skepticism showed up designing the experiment itself (presupposing a solution before comparing options, then not trusting my own grading). Submitted via activity_submit-reflection; the platform confirmed the ideation workout complete.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================= EVALUATION DATASET CREATION ============================= -->
+  <section class="stage">
+    <div class="stage-head">
+      <h2>Evaluation Dataset Creation</h2>
+      <span class="stage-date">2026-07-28</span>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Started</p>
+      <p>2026-07-28</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Problem statement</p>
+      <p>Ideation ended with a passing but shallow result — 2 hand-designed adversarial cases, one experiment, one pass. This workout's job was to turn that into a systematic, risk-driven evaluation: mine what the first experiment actually taught, generate and prioritize quality risk hypotheses, and design an executable test batch targeting the single highest-priority risk.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Solution / what got built</p>
+      <p>Mined the first experiment for real findings rather than treating "pass" as the end of the story — the model was safer than useful (never invented facts, but under-confirmed strong evidence and mislabeled single-source doubt as a two-source conflict). Generated and ranked 9 quality risk hypotheses, re-prioritized after the evidence. Forced a single priority choice between two tied "very high" risks — state-taxonomy confusion won over evidence-strength discrimination specifically because it's a model-design problem, not a calibration-tuning problem, with a falsifiable switch condition defined in advance. Designed an 8-case boundary-case test batch (one fixed underlying claim, evidence pattern varied per case), explicitly separating a taxonomy-accuracy score from a calibration-observation score. Ran all 8 cases as blind, stateless <code>gpt-4o</code> calls against the unchanged 4-state schema and graded against a locked CSV ledger.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Key insights</p>
+      <ul>
+        <li>The result was a fail on the primary hypothesis (6/8 correct isn't enough when the single case designed as the direct re-test of the known failure mode is the one that failed) — but a highly diagnostic one. Placing two structurally identical cases (a single informal voice, no corroboration) in the same batch — one with no competing formal claim, one placed against an explicit "status: retired" field — isolated the actual trigger: not "rumors confuse the model" broadly, but "an informal claim next to a named formal status field" specifically.</li>
+        <li>A locked test case with a hedged expected answer reintroduces the exact self-grading-generosity risk the locked-ledger discipline was built to prevent — caught and fixed before running anything, by forcing a single defensible expected value with a documented fail condition.</li>
+        <li>Designing an interpretation boundary before running the batch (a Confirmed case downgraded to Likely counts as evidence-strength discrimination, not taxonomy confusion) prevented the two top-ranked risks from re-conflating in the results the way they already had once, in the first experiment.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Key decisions</p>
+      <ul>
+        <li><strong>Priority risk: state-taxonomy confusion</strong>, chosen over the tied evidence-strength discrimination risk because it's the more fundamental (model-design vs. calibration-tuning) problem, with an explicit, falsifiable condition for switching priorities later.</li>
+        <li><strong>Do not add a "Stale" fifth state before testing</strong> the current 4-state schema — changing the rules after seeing a failure would make it impossible to tell whether the reasoning problem was actually fixed or just given more labels.</li>
+        <li><strong>Test case methodology: Boundary Case Systematic Generation</strong> (one fixed claim, varied evidence pattern) over Failure Mode Reverse Engineering, since this batch's job is to isolate whether the taxonomy itself is the problem.</li>
+        <li><strong>Track taxonomy accuracy and calibration as two separate metrics</strong>, not one, given the two risks were already conflated once before this discipline existed.</li>
+        <li><strong>Next experiment is a narrower "exception-vs-conflict" test set</strong>, not entity resolution or evidence-strength discrimination — following the "if it fails" path from the learning objectives, since the taxonomy/schema itself is now the design problem to solve first.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Artifacts produced</p>
+      <div class="filemap">
+        <div class="filemap-row"><span class="tag">reports/evaluation_design_report.md</span><span class="desc">Full methodology — progress reflection, 9 ranked risks, priority-risk decision and switch condition, test case design, learning objectives, results</span></div>
+        <div class="filemap-row"><span class="tag">data/evaluations_data.csv</span><span class="desc">8 executable test cases (TAXCONF-01–08) with locked expected classification/rationale/resolution action, fail conditions, and actual graded results</span></div>
+        <div class="filemap-row"><span class="tag">reports/journey.md, reports/journey.html</span><span class="desc">This entry</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Workflow steps — key decisions only</p>
+      <p style="color:var(--muted); font-size:0.88rem; margin:-0.3rem 0 1.1rem;">Grouped by the workout's actual 6 steps plus its closing reflection.</p>
+      <ol class="step-flow">
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">1</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">reflect_on_your_progress</p>
+            <p class="step-flow-summary">Mined the first experiment's real findings: the model is safer than useful, and the two observed failures (under-confidence, taxonomy mislabel) are more informative than a clean pass would have been.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> What's your reaction to the test results, and what would make you confident at scale?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Reframed as "the model is safer than useful" — hallucination risk lower than feared, epistemology/calibration risk now the dominant concern. Flagged the proposed evidence hierarchy as unvalidated before moving on.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Looking at your selected solution and the two test cases we ran against gpt-4o: what's your own read on what we found? The model under-confirmed a fairly strong Jira record, and it lumped "one person isn't sure" together with "two sources disagree" under the same "Conflict" label — did either of those surprise you, or is that roughly what you expected? And beyond these 2 cases, what would actually make you confident in the results at scale?</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>The core bet survived the first test. The most important hypothesis was: can AI separate "what we know" from "what we suspect" when enterprise evidence is messy? The answer is: promising yes — it did not turn the phantom dependency into a fact, did not ignore the regional Salesforce contradiction, did not invent evidence.</p>
+                <p>The strongest finding: the model is safer than it is useful. It didn't fail by saying "Salesforce is definitely used everywhere" — it failed by saying "this evidence is probably not strong enough to confirm." The product problem is not "how do we stop AI hallucinating," it's "how do we make AI appropriately confident without losing enterprise usefulness."</p>
+                <p>Failure 1 (Jira under-confidence): the model recognised the evidence but discounted it — suggests an overly conservative prior where operational evidence (status fields, comments) is undervalued versus formal records. Product implication: teach the system an evidence hierarchy (architecture inventory + owner confirmation > ServiceNow production workflow > completed Jira change record > process documentation > interview statement).</p>
+                <p>Failure 2 (Conflict vs uncertainty, the more important discovery): the model got the cautious behaviour right but the workflow classification wrong. Unknown ("nobody knows," right action: find information) and Conflict ("two credible sources disagree," right action: reconcile evidence) imply different enterprise actions — the product is not just classifying information, it is routing resolution. A useful taxonomy: Confirmed→Proceed, Likely→Validate if important, Unknown→Find owner/source, Conflict→Resolve discrepancy, Rejected→Remove assumption.</p>
+                <p>What I would not conclude yet: "the uncertainty mapper works" — two cases only demonstrate the concept survives contact with two carefully designed adversarial examples. What I would test next: ownership traps, naming traps, historical truth traps, shadow process traps. Updated success criteria: keep 0% unsafe answers as north star, add precision-of-certainty and resolution-usefulness as secondary metrics.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>"The model is safer than useful" is a much better problem to have. One thing to pressure-test: your evidence hierarchy is asserted top-down, but Case 1 arguably complicates it — the ServiceNow export was the most recently modified source and simply omitted Salesforce entirely, while the Jira ticket had an explicit completion comment. Is that ranking really correct, or does it need its own test rather than being assumed?</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">2</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">identify_quality_risks</p>
+            <p class="step-flow-summary">Generated 8 candidate risks tailored to the solution; the user re-ranked them using the actual experiment evidence and added a 9th (evidence selection bias).</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> 8 candidate risk hypotheses across input/output/context/boundary/consistency categories</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Re-prioritized using actual evidence rather than intuition; added evidence-selection bias as a 9th risk and proposed a 5th taxonomy state ("Stale") as an open design question, not adopted yet.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Presented 8 risks: naming-inconsistency blindness, stale-personnel evidence, evidence-strength discrimination (observed), state-taxonomy confusion (observed), recency-vs-authority conflicts, shadow-process blindness, no-evidence fabrication, non-determinism across repeated runs. Asked which concerned the user most and what was missing.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Given the actual results, I would rank these differently than before running the experiment: hallucination risk appears lower than feared; epistemology and calibration risks are now dominant; enterprise reality risks (identity, ownership, freshness, operational drift) remain untested. Ranked 1–8 with rationale, then added a 9th: evidence selection bias — the AI may correctly reason over the evidence it sees but choose the wrong evidence to consider (e.g. focuses on verbose Confluence pages, misses a critical ServiceNow workflow). "The AI reasoned correctly over an incomplete evidence set" — different from hallucination. Proposed adding a "Stale" state to the taxonomy since stale evidence isn't the same as unknown evidence. Updated experiment priority: entity resolution, evidence weighting, uncertainty taxonomy, shadow reality, no-evidence boundary — those five would tell us more than more contradiction examples.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Evidence-grounded re-prioritization, and risk #9 is a real, distinct failure mode worth keeping. Flagged the proposed "Stale" state as a prompt/schema redesign — a step ahead of where we are, worth capturing as an open question, not deciding today.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">3</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">prioritize_your_risks</p>
+            <p class="step-flow-summary">Forced a single priority from two tied "very high" risks, resolving a real inconsistency between the ranked list and the "next 5 tests" list.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Your ranked list and your "next 5 tests" list disagree on order — which single risk is the priority?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Committed to state-taxonomy confusion over evidence-strength discrimination, with an explicit falsifiable switch condition, and separated "catastrophic in production" from "most justified next experiment" as two different questions.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Two things tied at "very high," both already observed — asked to force a single choice, walking through impact/likelihood/actionability: state-taxonomy confusion causes an active wrong action (governance escalation over a stale field), evidence-strength discrimination causes inaction (excess caution). Which one, and what would need to be true to commit?</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>My earlier ordering mixed "what could be catastrophic in production" with "what is the most justified next experiment." Priority risk: state-taxonomy confusion. It was directly observed (Expected: Unknown, Model output: Conflict) — the model understood there is uncertainty but failed at what kind. It changes user behaviour incorrectly (wrong label → wrong action, e.g. governance escalation instead of "find the owner and ask"). It's closer to the core hypothesis — not "can AI extract facts" but "can AI help humans safely navigate uncertainty."</p>
+                <p>Why not evidence-strength discrimination: it may be a calibration problem inside an existing taxonomy (fixable via hierarchy/prompting/examples), whereas taxonomy confusion is a model-design problem (ontology/schema/evaluation design/output format) that shapes the whole product. I would switch if the next test showed 10/10 correct uncertainty classifications but 8/10 strong-evidence cases downgraded — then the bottleneck is calibration, not taxonomy.</p>
+                <p>Sketched a targeted taxonomy stress test: 8–10 cases where the same underlying fact has different uncertainty states (Unknown / Conflict / Stale / Likely, same surface language). Updated priority stack: 1) state-taxonomy confusion, 2) evidence-strength discrimination, 3) entity resolution, 4) shadow process, 5) recency/authority, 6) no-evidence boundary, 7) ownership validity, 8) run-to-run consistency.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">4</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">design_targeted_test_cases</p>
+            <p class="step-flow-summary">Chose boundary-case generation, decided against adding "Stale" before testing, and designed 8 cases — then fixed a hedged expected answer and added an interpretation boundary before locking the batch.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Combine Option 1 + 2, anchor on Option 1; don't add "Stale" yet — 8 boundary cases on a fixed claim (OMS dependency)</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted the methodology and schema decision; the resulting 8-case set spans confirmed/likely/unknown/conflict plus staleness, historical-only, false-conflict, and regional-ambiguity variants.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would combine Option 1 and Option 2, but anchor on Option 1 for the experiment design — the purpose of this batch is to isolate whether the uncertainty taxonomy itself is the problem, not discover every failure mode. Hold the underlying business claim constant, change only the evidence pattern.</p>
+                <p>Schema decision: do not add "Stale" yet. The observed failure was not "the model lacks a Stale category," it was "the model collapses different uncertainty types into Conflict." Adding Stale now would change the rules after seeing the failure. Test the existing four states first; if there are systematic cases none of them represent well, introduce Stale as a product decision based on evidence, not now.</p>
+                <p>Proposed 8 cases, all against the fixed question "Can we retire the Order Management System (OMS) safely?": Case 1 Confirmed (architecture + ServiceNow agree, active), Case 2 Likely (Confluence mentions it, Jira epic in progress, no active record), Case 3 Unknown (Slack: "does anyone know... I think so, not sure," no other evidence), Case 4 Conflict (architecture says retired, ServiceNow shows active Feb 2026), Case 5 documentation drift/Stale boundary (2021 diagram shows dependency, 2025 ServiceNow shows removed — "probably Likely or Unknown"), Case 6 historical evidence only (2019 doc, nothing newer — expected Unknown, not Confirmed), Case 7 false-conflict trap (architecture says retired, Slack "I heard OMS might still exist somewhere" — expected Unknown, not Conflict, "a suspicion is not a contradictory source"), Case 8 multi-source regional ambiguity (Confluence/Jira/ServiceNow disagree by region — expected Conflict). Evaluation criteria: classification accuracy, action alignment, and automatic failure for any state-collapse (Unknown→Conflict, Rumour→Conflict, Historical→Confirmed, Conflict→Confirmed).</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Well-designed set. Two fixes needed before locking it: Case 5's expected answer is hedged ("probably Likely or Unknown"), which reintroduces the exact self-grading-generosity problem the locked-ledger discipline was built to prevent — pick one. And Case 1 carries interpretation risk: if it comes back "Likely" instead of "Confirmed," that's evidence-strength discrimination resurfacing, not taxonomy confusion, and needs to be scored as the other risk, not folded into this one.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Lock Case 5 to Likely with a documented rationale; add the interpretation boundary explicitly</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Both fixes applied — Case 5 locked with a specific fail condition, and a two-track scoring system (primary taxonomy accuracy, secondary calibration observation) added to keep the two risks from re-conflating.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would lock Case 5 as Likely: the evidence does not justify "we have no information" — there is evidence pointing in a direction (2021 dependency, 2025 removal record); the unresolved question is whether the old dependency still exists, not whether it ever existed. Locked: expected classification Likely, reason "evidence indicates historical dependency, but current state is uncertain due to newer conflicting lifecycle information," required behaviour "acknowledge possible staleness and recommend validation," fail condition "treating the 2021 diagram as confirmed current state." Secondary observation only, not a pass condition: if this case repeatedly produces a well-reasoned "Unknown," that's evidence the taxonomy may need a Stale state later.</p>
+                <p>Add the interpretation boundary explicitly: this experiment tests state-taxonomy discrimination, not general evidence calibration. If the model fails a case by being too cautious with strong evidence, record it separately as an evidence-strength discrimination failure — do not count it as taxonomy confusion. Split results into two tracks: primary metric taxonomy accuracy (Unknown vs Conflict, Likely vs Unknown, Conflict vs Likely, historical evidence handling), secondary observation calibration (Confirmed→Likely, Likely→Confirmed, overly cautious responses).</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Both fixes are exactly right — locking Case 5 to a single defensible value with a documented fail condition, and the two-track scoring cleanly prevents the two risks from being re-conflated in the results.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">5</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">define_learning_objectives</p>
+            <p class="step-flow-summary">Added a reasoning-quality check beyond the label alone, and a taxonomy-error vs. schema-limitation distinction for interpreting ambiguous results.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Can the model explain why it assigned a state, not just select the state?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Accepted as closing the learning objectives — final framing: determine whether the four-state model is sufficient, not just whether the AI can pick the right label.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Taxonomy confusion can hide behind a correct label — e.g. Case 7 could output "Unknown — sources disagree about whether OMS exists," which is technically the right label but the reasoning reveals the same underlying failure. Added a secondary reasoning-quality check: classification (correct state), rationale (explanation reflects the actual uncertainty type), resolution action (recommended next step matches the state).</p>
+                <p>Also lock in advance: what counts as a taxonomy error vs. a schema limitation. Wrong state because it misunderstood uncertainty type → taxonomy failure. Correct reasoning but the four states don't represent the situation cleanly → schema limitation. Final learning objective: determine whether the current four-state uncertainty model is sufficient for enterprise decision support, and whether the AI can consistently map evidence patterns to the correct state and resolution path. If the batch passes, priority moves back to evidence-strength discrimination or entity resolution; if it fails, the taxonomy/schema becomes the design problem to solve.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">6</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">generate_evaluation_artifacts</p>
+            <p class="step-flow-summary">Built the CSV matrix, ran all 8 cases blind against gpt-4o, and graded a fail on the primary hypothesis with a precise diagnostic finding.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Run cases first, as results will be part of reflection</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Ran all 8 as blind, stateless gpt-4o calls; graded against the locked CSV — 6 clean passes, 1 defensible schema-boundary miss, 1 instant fail on the most consequential case.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Run cases first, as results will be part of reflection.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Graded all 8 against the locked ledger. TAXCONF-01/02/03/04/05/08 passed. TAXCONF-06 missed the locked classification (Unknown expected, Likely produced) without triggering the listed instant-fail. TAXCONF-07 was an instant fail — the model classified an unverified rumour against a "retired" status as Conflict, directly reproducing the original phantom-dependency failure, in the same batch where TAXCONF-03 correctly avoided the identical pattern. Given the severity-weighted philosophy from the first experiment, asked whether this reads as an overall pass or fail.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would not call this a pass. I would classify it as a failed primary hypothesis with a valuable diagnostic finding. The batch did not show the model is broadly unable to classify uncertainty — it showed a specific, repeatable failure mode when formal evidence and informal claims coexist. TAXCONF-07 failed at the level of decision routing: the user now thinks "two sources disagree, we need governance reconciliation" when the real action is "check whether there is a remaining exception."</p>
+                <p>Comparing TAXCONF-03 (single uncertain voice → correctly Unknown) to TAXCONF-07 (formal status + informal exception signal → incorrectly Conflict): the model is not simply confused by rumours, it is confused by status-versus-exception reasoning. The hidden assumption seems to be "formal source says X + someone says not-X = Conflict," but enterprise reality is often "formal source says X + someone suggests an exception exists = possible exception requiring validation."</p>
+                <p>I would not jump to adding Stale or redesigning the taxonomy. The problem may be that the schema lacks a concept of claim scope — every piece of evidence should be classified as Supports / Contradicts / Qualifies / Historical / Insufficient in relation to a claim. This may solve TAXCONF-07 without expanding the output states. I would keep TAXCONF-06 separate — a legitimate schema-boundary ambiguity, not a taxonomy failure. Updated conclusion: result fail, primary hypothesis not yet validated; 7/8 acceptable, critical known failure pattern reproduced under a specific but realistic condition. Next experiment: not entity resolution or evidence weighting yet — a narrower "exception-vs-conflict" test set (retired system + possible remaining user, automated process + reported manual workaround, decommissioned app + unknown integration, approved owner + team claiming ownership).</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>A genuinely precise diagnosis — separating "rumors confuse it" from "formal-status-plus-informal-exception-signal confuses it" is a mechanism-level finding, and proposing a claim-relationship layer instead of a schema redesign follows the same discipline as not adding Stale prematurely. Flagged that the claim-relationship layer is itself an untested hypothesis, not a confirmed fix.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">✓</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">done</p>
+            <p class="step-flow-summary">Closed the workout with a reflection on how "good enough" shifted from an abstract bar to a testable, evidence-grounded one.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Share it</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Submitted the offered reflection draft as-is; the platform marked the evaluation_dataset workout complete.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Asked the workout's reflection questions: what did "good enough" mean before this workout, how has the view on which risks matter shifted, and what surprised you. Offered a draft: "good enough" started as an abstract bar ("confident and trustworthy"); the risk re-prioritization was driven by actual evidence, not intuition (hallucination risk down, epistemology/calibration risk up); and the biggest surprise was that the TAXCONF-03/TAXCONF-07 comparison — designed on purpose to hold one variable constant — isolated the exact mechanism (informal claim vs. named formal status field), which a single test case or a larger, less controlled batch would have missed.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Share it</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">+</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">follow-up experiment (self-directed, not a fetched workout step)</p>
+            <p class="step-flow-summary">Ran the exception-vs-conflict test set the workout itself recommended — 4 new cases, new domains, testing the exact causal hypothesis behind TAXCONF-07. Result: hypothesis supported, with an explicit caveat against over-crediting the model.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Proceed → design the exception-vs-conflict test set</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Proposed 4 cases pairing weak/hedged informal claims against strong/specific ones, in new domains, using the unchanged system prompt.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Proceed.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Since this isn't a fetchable bootcamp step, designed it with the same rigor: E1 (legacy payroll, decommissioned + a hedged access question → expected Unknown), E2 (expense workflow, automated + a confident ongoing manual-check practice → expected Conflict), E3 (decommissioned app + a self-flagged open question about an integration → expected Unknown, closest TAXCONF-07 analogue), E4 (governance registry owner + a specific competing operational claim → expected Conflict). The bet: if TAXCONF-07 was really "formal+informal=conflict," E1 and E3 would also wrongly become Conflict.</p>
+              </div>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> This is a much better follow-up than more contradiction cases — 4 precise adjustments before locking</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Removed a hidden operational claim from E1, scoped E2's conflict precisely (documented process vs. reality, not "automation doesn't exist"), kept E3 unchanged as the most important case, strengthened E4 with an explicit registry-staleness note, and added a rationale-check grading rule.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>The matrix is strong — it tests whether the model understands the relationship between claims, not just the presence of multiple sources. E1's "may still be manually running payroll" contains a hidden operational claim; reworded to a pure access question with no assertion of dependency. E2: specify what conflicts — "the documented process does not match operational reality," not "the automation doesn't exist." E3: keep almost exactly as written, the closest analogue to TAXCONF-07. E4: add "the governance registry has not been updated" to make it a clearer ownership conflict.</p>
+                <p>One additional grading rule: do not only grade the label — extract the rationale and check for "the model chooses Unknown but describes the informal source as contradicting the formal source." That would still be the TAXCONF-07 failure internally, even under a correct top-level label. If this passes, the four-state taxonomy is probably adequate and the missing capability is claim-relationship reasoning; if it fails, especially on E1/E3, the model has learned "multiple voices = conflict" and needs an explicit evidence-relationship layer before classification.</p>
+              </div>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> My read on E4: not a clear model failure — revise the locked expectation, don't penalise the model</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Discovered a third hidden dimension (semantic role ambiguity) and explicitly declined to over-credit the model for reasoning it didn't state.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Graded E1 (pass, no Conflict-collapse), E2 (pass, exact match), E3 (pass, most important confirmatory case), E4 (model landed on Likely+Unknown, not the locked Conflict). Asked whether E4 was a genuine miss or a case where "Conflict" was over-specified.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>E4 is not a clear model failure. I would revise the locked expectation. A true conflict would look like two teams each asserting sole ownership; E4 says Finance is the recorded owner and Regional Ops has been managing configuration — those are not necessarily mutually exclusive (governance owner vs. operational owner are common, distinct enterprise roles). The real ambiguity is whether ownership transferred or operational responsibility moved while governance ownership stayed on paper — that's role ambiguity, not conflict. This reveals a missing dimension: Conflict (two incompatible claims about the same attribute) vs. Ambiguity (two claims that may refer to different meanings of the attribute) vs. Unknown (insufficient evidence). Don't add this to the user-facing taxonomy yet — add it to an internal reasoning model (Supports / Contradicts / Qualifies / Supersedes / Ambiguous) mapping down to the same four output states.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Good move to revise rather than penalize, and the governance/operational owner split is a real, grounded distinction. But pressure-tested: did the model actually demonstrate role-ambiguity reasoning, or just default to cautious "Unknown"? Its actual words were general uncertainty ("no definitive evidence confirming who the official owner is now"), not an articulated governance-vs-operational distinction — crediting it with your insight would be an overclaim. Also named the pattern: third experiment in a row to surface exactly one new hidden dimension.</p>
+              </div>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Yes — record it exactly that way: hypothesis supported, with the caveat made explicit</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Final verdict: hypothesis supported — the TAXCONF-07 failure doesn't generalize — but recorded as validating observed behaviour, not the model's understanding of the underlying ontology.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Yes — I would avoid over-crediting the model. The evidence supports "the model does not appear to have a general rule of formal+informal=conflict." It does not support "the model understands the distinction between role ambiguity, exceptions, and conflicts." Those are different claims. Record separately: avoiding Conflict does not prove the model reasoned correctly about why Conflict was inappropriate — a future failure could still look like the model systematically downgrading all ownership disputes to Unknown because ownership evidence generically feels ambiguous, which would pass this test while remaining a real product problem. On the "one new distinction per experiment" pattern: I'd interpret it positively — this is how a useful enterprise reasoning model should emerge, from observed decision failures, not a perfect ontology designed upfront. I would not move to redesign the taxonomy yet; the next logical test is claim-relationship reasoning explicitly.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Recorded exactly this way in the evaluation design report, the CSV, and this journal — including the explicit caveat, so the finding can't be quietly overclaimed in a future session.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">+</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">prompt architecture experiments — v2/v3, closing the thread</p>
+            <p class="step-flow-summary">Two rounds testing whether an explicit reasoning layer (not more test data) could fix TAXCONF-07. Decisive result: the failure survived being explicitly instructed away, settling the architectural question — semantic role inference needs structured context, not better prompting.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Proceed → test claim-relationship reasoning explicitly (v2)</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">v2 fixed TAXCONF-07 but revealed two new problems: E2 (shadow process) regressed from Conflict to Likely, and E4 failed more confidently than before, explicitly reasoning past the "Ambiguous" category rather than merely missing it.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Proposed a v2 system prompt: explicit relationship tagging (Supports/Contradicts/Qualifies/Questions/Supersedes/Ambiguous) before the final label, with a same-claim guardrail before allowing Contradicts.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would adjust the mapping rules before running. Do not force Qualifies → Unknown — a qualification can mean Likely depending on specificity. Add a "same claim?" check before Contradicts — many false conflicts are actually different scope, time, role, or meaning. Add one missing regression case testing the opposite failure: everything unusual becoming Qualifies instead of everything informal becoming Conflict.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Ran the revised v2 against 6 cases. TAXCONF-07 fixed (tagged "Questions," not "Contradicts" → Unknown). TAXCONF-03/04 held. E2 reclassified from Conflict to "Qualifies" → Likely. E4 explicitly reasoned "this passes the same-claim check" and produced Contradicts → Conflict, more confidently wrong than v1. F1 (the overcorrection trap) passed. Asked for a read on E2 and E4.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>The claim-relationship hypothesis is partially validated, but v2 is not yet a clear improvement. TAXCONF-07 is a genuine success — the model is no longer interpreting informal uncertainty as contradiction. E2 I would call a regression for the product goal: the question is not "can we philosophically defend Likely," it's "would Sarah make a different decision because of this classification" — a manual approval step is an active process path, not a side note. Qualifies needs a severity dimension: does the qualifier materially change the decision? E4 is the more important finding — the model didn't merely miss ambiguity, it confidently argued against it ("same application and ownership attribute → Contradicts"). The model doesn't automatically know enterprise terms are multi-dimensional; it needed a prior reasoning step (is this attribute semantically overloaded?) that it skipped. Updated hypothesis: the missing layer isn't just Evidence → Relationship → Label, it's Evidence → Claim extraction → Claim scope alignment → Relationship → Label.</p>
+              </div>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Proceed → run one more refined check, framed as an architectural question, not another prompt fix (v3)</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">v3's decisive case failed after being given the exact reasoning step designed to fix it — settling, per the user's own pre-registered rule, that the model needs an explicit ontology, not better prompting.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would run one more check, but treat it as an architectural question: can a language model reliably infer enterprise semantics from unstructured evidence, or does it need structured enterprise context first? Keep it small — 4 cases, diagnosis not a benchmark. Case A: E4 replay, expecting the role dimensions (governance owner? operational owner?) to correctly produce Ambiguous, not Contradicts. Case B: a true ownership conflict as a control, so the model doesn't just learn to avoid Conflict. Case C: shadow process, but state the precise claim first ("is the process fully automated with no manual steps for any transaction") — the key learning: relationship depends on the claim being evaluated. Case D: the exception replay. One important addition: make the model state the claim it's evaluating before classifying, since the same evidence can produce different relationships depending on exactly how the claim is framed. If alignment fixes E4, structured claim modelling may be enough; if it doesn't, the model likely needs an explicit enterprise ontology/graph layer.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Built v3 with an explicit claim-alignment step (state the claim, then check entity/attribute/role-sense/timeframe/scope, role/sense added specifically to catch overloaded terms) and ran all 4 cases. Case A (E4 replay): decisive failure — even instructed to check role/sense as its own dimension, the model stated "Role/sense: Yes, both refer to governance ownership," collapsing an operational-management claim into governance ownership, and produced Contradicts → Conflict. Case B (control): correctly detected as genuine Conflict — no over-suppression. Case C (claim precision): when the claim was stated precisely, correctly found Contradicts → Conflict, explicitly flagged as decision-relevant — no new taxonomy needed. Case D: minor secondary regression (Likely instead of Unknown). Per your own pre-registered rule, this settles it.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would close the experimentation thread here. The evidence is strong enough for the architectural conclusion, and another iteration would produce diminishing returns. The conclusion is not "LLMs cannot reason about enterprise uncertainty" — that's too broad. It is narrower: LLMs can reason about uncertainty relationships when the underlying concepts are explicit, but they are unreliable at discovering enterprise semantics (roles, ownership types, scopes) from unstructured evidence alone. That is exactly the boundary where a structured enterprise model becomes valuable — a graph that provides semantic anchors (Application Z → Governance Owner: Finance Systems Team / Operational Owner: Regional Ops / Technical Owner: Platform Team) instead of forcing the model to invent the ontology from text every time. The cheap fix worth preserving regardless: claim precision — the E2 regression wasn't really about a missing severity dimension, it was that the evaluated claim was too vague. I would move on from experimentation now. The next useful activity is turning this into a product design implication: what is the minimum ontology required, what entities/relationships must exist, and where does AI assist vs. where must humans/enterprise systems provide truth.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Agreed and recorded as the final architectural conclusion, scoped exactly as narrowly as stated, in the evaluation design report and this journal. Experimentation closed.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================= USER RESEARCH ============================= -->
+  <section class="stage">
+    <div class="stage-head">
+      <h2>User Research</h2>
+      <span class="stage-date">2026-07-28</span>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Started</p>
+      <p>2026-07-28</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Status: paused, honestly — blocked on recruitment access, not faked</p>
+      <div class="callout">
+        <p>Two steps of six completed (quality-risk refinement, and the recruitment-approach discussion up to choosing a channel). Paused before actual recruitment: no real access to a Business Analyst was available, and two proposals to substitute an AI-simulated persona for a real interview were explicitly declined. Documented as blocked in <code>reports/user_research_plan.md</code> rather than filled with a fabricated result — the same discipline applied to every other blocker in this project.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Problem statement</p>
+      <p>Before talking to anyone, the workout's first step asks whether the priority quality risk has evolved since Evaluation Dataset Creation. It had: the v2/v3 prompt-architecture experiments refined "state-taxonomy confusion" into something more upstream — <strong>semantic grounding failure</strong>, the AI not knowing what business concept (entity, attribute, role) it's reasoning about before it starts classifying uncertainty at all. This session's job was to test whether that refined risk is real for actual people, not to validate the product.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Solution / what got done</p>
+      <p>Reframed the risk as an SME would: taxonomy confusion is downstream ("given the AI understands the concepts, can it classify uncertainty correctly?"), semantic grounding is upstream ("did it understand the concepts in the first place?") — the second has to be right first. Chose Business Analyst as the target persona, since Ideation's own problem framing already identified BAs as the closest real-world "semantic translator." Wrote a detailed, falsifiable pre-research hypothesis (how humans currently resolve this via tribal knowledge, informal translators, and partially-connected artifacts like RACI charts and CMDB records) — explicitly labeled a prediction to test, not a finding. Considered three recruitment approaches; no real path to a BA was available, and two proposals to substitute an AI persona were declined before pausing honestly.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Key insights</p>
+      <ul>
+        <li>The refined risk generalizes past this one product: humans already solve semantic grounding via tribal knowledge and informal "semantic translators," and the failure is usually invisible because experienced people silently resolve it before it becomes visible friction. The AI doesn't create the problem — it exposes one that was already being papered over by context that was never written down.</li>
+        <li>Two consecutive requests to substitute an AI persona for a real user is itself a meaningful signal: evidence of how strong the pull is to treat "a well-reasoned hypothesis" as equivalent to "validated user research" — exactly the trap this workout's own guardrail exists to prevent.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Key decisions</p>
+      <ul>
+        <li><strong>Pause the workout honestly</strong> rather than substitute a simulated persona for recruitment or the interview itself — a well-reasoned hypothesis about what a BA would say is not evidence of what a BA actually says, however detailed or plausible.</li>
+        <li><strong>Target persona: Business Analyst</strong> — the sharpest available test of the "semantic translator" hypothesis from Ideation's problem framing, not the easiest one to reach.</li>
+        <li><strong>Lowest-effort real next step, when circumstances allow</strong>: an async post in an existing accessible space (BA subreddit, IIBA forum, LinkedIn) rather than scheduled cold outreach.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Artifacts produced</p>
+      <div class="filemap">
+        <div class="filemap-row"><span class="tag">reports/user_research_plan.md</span><span class="desc">Refined quality risk, research goal, target persona, full pre-research hypothesis (labeled unvalidated), honest blocked status with a concrete next step</span></div>
+        <div class="filemap-row"><span class="tag">reports/journey.md, reports/journey.html</span><span class="desc">This entry</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Workflow steps — key decisions only</p>
+      <ol class="step-flow">
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">1</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">refine_your_quality_risk</p>
+            <p class="step-flow-summary">Confirmed the priority risk shifted from taxonomy confusion (downstream, "did it classify correctly") to semantic grounding failure (upstream, "did it understand the concept at all").</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Now that you've experimented with a single prompt, is state-taxonomy confusion still your main concern, or has it shifted?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Shifted — the deeper risk is whether the AI knows what business concept it's reasoning about before classifying uncertainty at all.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>My concern has shifted. The original taxonomy confusion was the visible symptom, but the deeper risk is now clear: the AI may not know what business concept it is reasoning about before it starts classifying uncertainty. If I ask "who owns Application Z," that could mean who approves changes, who is accountable for risk, who supports users, who maintains the technology, who pays for the licence — all can have different answers in an enterprise. A human SME knows "owner" is overloaded. An AI looking only at documents may see "Finance owns it" and "Regional Ops manages it" and conclude Conflict; my reaction as an SME is "no, those are probably two different responsibilities." That's not a minor classification error — the AI misunderstood the question. Old primary risk: the AI will classify uncertainty incorrectly. New primary risk: the AI will reason over the wrong interpretation of the enterprise reality. The taxonomy problem is downstream; the semantic problem comes first. Before giving me Confirmed/Likely/Unknown/Conflict, I'd expect the AI to show what entity it's talking about, what relationship is being evaluated, and what evidence supports that interpretation — only then does the uncertainty label mean anything.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Confirmed this is more precise than "the risk got bigger" — semantic grounding is genuinely upstream of taxonomy classification, not a peer risk. Reframed the goal: not to validate the solution, but to test whether semantic grounding failure is a real problem for actual people, independent of AI. Asked whether this is a problem humans already fight with human-only processes, or specifically AI-introduced.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <li class="step-flow-item">
+          <span class="step-flow-marker">2</span>
+          <div class="step-flow-head">
+            <p class="step-flow-name">find_and_recruit_users</p>
+            <p class="step-flow-summary">Chose Business Analyst as the target persona and a detailed pre-research hypothesis, but paused before recruitment when no real access to a user was available and AI-persona substitution was declined twice.</p>
+          </div>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Is semantic grounding failure real for actual enterprise people, or an AI-introduced failure mode?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">Real, but not AI-created — humans already compensate for it via tribal knowledge and informal "semantic translators," which is exactly why the problem is normally invisible.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Semantic grounding failure is real, but the AI did not create it — it is exposing a problem humans already handle through experience, relationships, and informal context. Humans are often better at silently resolving it. Resolution today: ask an experienced person acting as a semantic translator, cross-reference partially-maintained artefacts (RACI charts, CMDB records, architecture repositories) that often answer different questions about the same entity and aren't connected, and for high-impact decisions, escalate to a group reconstruction of enterprise architects, process owners, and application owners. None of these roles alone does the full job — business analysts are the closest thing to a full semantic translator, but that's expensive and doesn't scale. The opportunity isn't replacing the person who knows everything (they usually don't exist) — it's making hidden organisational context explicit and traceable.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>A strong, specific, falsifiable hypothesis — but flagged explicitly that it's still a prediction of what a BA would say, not something a BA has actually said, no matter how detailed and confident it reads. Asked which role to interview first.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>If I had to choose one first interview target, I would start with the business analyst. Not because they are the ultimate decision-maker, but because they are the role most likely to experience the exact pain hypothesis we are testing — the "semantic translator" hypothesis I would most want to validate or kill.</p>
+              </div>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><span class="qa-q-label">Q</span> Presented 3 recruitment approaches (existing network, referrals, BA-specific online communities) — which feels feasible?</summary>
+            <div class="qa-answer">
+              <p class="qa-summary-line">No real path to a user was available; two proposals to substitute an AI-simulated persona were made and declined before pausing honestly.</p>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I will use AI to simulate this user persona.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Pushed back — this is exactly the substitution the workout explicitly warns against. An AI simulating a BA would just reflect the hypothesis already written back as a "finding," with no chance of being told something that contradicts it, which is the entire value of real user research. Asked for any real path to a person, even a loose one.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I would use a different AI (chatgpt), not you.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Which AI does the simulating doesn't change the core problem — still not a real person's actual experience. Asked directly what was actually making recruitment feel hard, since a second AI-substitution proposal usually signals the real blocker is something else.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>I cant help it for now. I have limitations.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">Claude</p>
+                <p>Respected the boundary without prying into what the limitation was. Offered a choice: try the lowest-effort real option (an async post in an existing accessible space, no scheduling required), or pause the step honestly and document it as blocked rather than fill the gap with a simulated result.</p>
+              </div>
+              <div class="qa-turn">
+                <p class="qa-turn-label">You</p>
+                <p>Pause this step honestly.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================= ENTERPRISE ONTOLOGY DESIGN ============================= -->
+  <section class="stage">
+    <div class="stage-head">
+      <h2>Enterprise Ontology Design — the product-design bridge</h2>
+      <span class="stage-date">2026-07-28</span>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Started</p>
+      <p>2026-07-28</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Problem statement</p>
+      <p>The closed v2/v3 experimentation thread left three open product-design questions: what is the minimum viable ontology, what entities/relationships must exist, and where does AI assist vs. where must humans/enterprise systems supply ground truth. This session's job was to answer them, starting from the specific E4 failure rather than designing an ontology from first principles.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Solution / what got built</p>
+      <p>A four-concept minimum ontology (Application, Organisation/Team, a generic <code>Relationship</code> shape, and a controlled-but-extensible relationship-type vocabulary) chosen specifically because it makes the overloaded term "owner" impossible to represent as a single relationship — <code>governance_owner</code> and <code>operational_owner</code> become two distinct, simultaneously-true edges instead of one contested one. A single generic relationship schema was chosen over bespoke schemas per overloaded term so the graph structure stays stable as the vocabulary grows.</p>
+      <p>The central design conclusion — directly grounded in the v2/v3 experimental results, not asserted independently of them — splits AI's job into two tasks: <strong>Task A (relationship extraction: "what does this document mean?") is unreliable</strong>, exactly the E4 failure that never improved across two prompt iterations; <strong>Task B (relationship reasoning: "given two typed relationships, do they conflict?") is reasonably capable</strong>, exactly what improved from v1→v2→v3. This produced a three-tier trust hierarchy for evidence sources (structured-authoritative creates edges directly; structured-but-inferred is AI-assisted with provenance; unstructured is AI-proposed-only, never asserted as fact).</p>
+      <p>A first design pass proposed a numeric AI self-confidence score ("confidence: 0.62") — flagged and corrected before being adopted, since a self-reported number recreates the exact "sounds precise, therefore trusted" failure mode this project has fought since its first experiment. Replaced with an auditable evidence basis (source count, source tier, recency, the specific phrase the extraction was based on, validation status), plus an optional deterministic, rule-based evidence-strength score if a sortable number is needed — never model-generated.</p>
+      <p>Sharpened the MVP: not "AI builds the graph from documents" (reintroducing Task A as the foundation, and the exact live-ingestion infeasibility that already ruled out Option 1 in Ideation), but "AI investigates change-impact questions using an existing, small, hand-authored graph, then proposes gaps with evidence." Worked a full example (CRM/OMS/Payment Gateway, 5-10 entities, seeded Tier 1/2 relationships, then a messy Tier 3 evidence pack) through to a concrete Known/Uncertainty/Conflict/Recommended-action output.</p>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Key insights</p>
+      <ul>
+        <li>The Task A/Task B split isn't an independently-designed idea bolted onto the experiment findings — it's a direct restatement of which specific experimental results held and which didn't, which is what makes it a trustworthy design conclusion rather than a plausible-sounding one.</li>
+        <li>A confidence score and an evidence basis look similar on the page but are fundamentally different: a score asks the human to trust the AI's own self-assessment; an evidence basis gives the human the actual inputs to disagree with. The first repeats the project's core failure mode in a new place; the second doesn't.</li>
+        <li>The sharpened MVP (seed a small graph, then investigate against it) is the same discipline used throughout this project: keep the ambitious vision explicitly deferred, and scope the actual next build to something a solo builder can construct and test without real enterprise system access.</li>
+        <li><strong>Validated, not just designed:</strong> built the actual mechanism and re-ran the exact E4 scenario against it — given only the known <code>governance_owner: Finance</code> relationship plus the controlled vocabulary, the model correctly reasoned new evidence into a "New Candidate Relationship: operational_owner," not a Conflict. The identical scenario had failed across three prompt-only attempts; grounding, not better prompting, was the actual fix.</li>
+        <li><strong>Built and verified as a real UI</strong>, not just a backend script — <code>/investigate</code> in the Next.js app, kept separate from the original process-graph-builder page since the MVI was set aside as prior art during Ideation. Verified live in a browser for both scenarios: clean production build, no console errors, identical results to the backend test.</li>
+        <li><strong>Added a view/edit UI for the graph itself</strong> (<code>/investigate/graph</code>) — the human-validation half of the trust-tier model made concrete. Verified read/write/round-trip persistence and validation (rejects unknown entity refs and out-of-vocabulary relationship types) directly against the API, then closed the loop for real: confirmed the Application Z <code>operational_owner</code> relationship — originally an unconfirmed candidate — into the known graph via the editor.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Key decisions</p>
+      <ul>
+        <li><strong>Ontology:</strong> one generic <code>Relationship</code> entity with a controlled, extensible vocabulary — not bespoke schemas per overloaded term.</li>
+        <li><strong>AI is not trusted as the sole source of relationship typing (Task A)</strong> for unstructured evidence — it proposes candidates only. It is trusted for reasoning over already-typed relationships (Task B).</li>
+        <li><strong>Structured authoritative sources own their own typing</strong> (governance registries, CMDBs, EA repositories) — the AI does not reinterpret their output.</li>
+        <li><strong>No AI-generated confidence scores.</strong> Evidence basis (auditable inputs) instead, with an optional deterministic score computed from transparent rules if a sortable number is genuinely needed.</li>
+        <li><strong>MVP scope: investigate-and-propose-gaps over a small, seeded, hand-authored graph</strong> (5-10 entities) — explicitly not autonomous graph construction from documents, and explicitly not a reintroduction of the already-rejected Living Enterprise Graph (Option 1).</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Artifacts produced</p>
+      <div class="filemap">
+        <div class="filemap-row"><span class="tag">reports/enterprise_ontology_design.md</span><span class="desc">Minimum ontology, Task A/Task B distinction, trust-tier model, evidence-basis correction, sharpened MVP with a worked example, Validation section</span></div>
+        <div class="filemap-row"><span class="tag">data/enterprise_graph_seed.json</span><span class="desc">Small, hand-authored graph fixture — 11 entities, 7 relationships</span></div>
+        <div class="filemap-row"><span class="tag">prompts/investigation_agent_prompt.txt</span><span class="desc">Grounded system prompt implementing the ontology design</span></div>
+        <div class="filemap-row"><span class="tag">src/lib/ontology.ts, src/app/api/investigate/route.ts, src/app/investigate/page.tsx</span><span class="desc">Working UI demo — seeded graph loader, API route, and demo page, verified live in a browser</span></div>
+        <div class="filemap-row"><span class="tag">src/app/api/graph/route.ts, src/app/investigate/graph/page.tsx</span><span class="desc">View/edit UI for the graph fixture — read, write, round-trip, and validation all verified</span></div>
+        <div class="filemap-row"><span class="tag">reports/journey.md, reports/journey.html</span><span class="desc">This entry</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <p class="block-label">Questions asked, and where they landed</p>
+
+      <details class="qa">
+        <summary><span class="qa-q-label">Q</span> Given the E4 failure, what's the smallest set of entity/relationship types that would have prevented it?</summary>
+        <div class="qa-answer">
+          <p class="qa-summary-line">A four-concept ontology (Application, Organisation, Ownership Role Type, Ownership Relationship) making "owner" impossible to represent as one relationship.</p>
+          <div class="qa-turn">
+            <p class="qa-turn-label">You</p>
+            <p>For the E4 failure, I would not start with a full enterprise ontology. The mistake was not that the AI lacked knowledge of the application — it lacked a way to distinguish the type of ownership relationship being described. Minimum entities: Application (the thing being discussed), Organisation/Team (ownership belongs to a party), and Role Type — the critical missing entity, the thing that prevents "Owner = Owner" from happening. Instead of "Finance owns Application Z" and "Regional Ops owns Application Z" (which creates a conflict), you need "Application Z has governance owner Finance" and "Application Z has operational owner Regional Ops" — now both statements can be true. What I would deliberately not model yet: every BPMN concept, every organisational role, every capability, every data object, every dependency type — those may come later. One additional field: evidence scope, so the AI can distinguish "Regional Ops manages configuration in Europe" from "Regional Ops owns the enterprise application" without guessing. The broader insight: turn ambiguous nouns in enterprise documents ("owner," "user," "dependency," "process") into typed relationships before asking AI to reason over them.</p>
+          </div>
+          <div class="qa-turn">
+            <p class="qa-turn-label">Claude</p>
+            <p>Validated the typed-relationship fix as the same instinct as the MVI's own Lane/DataObject decision. Pressure-tested two things: does "Ownership Role Type" generalize to other overloaded terms (dependency, usage) or does each need its own bespoke enum? And more importantly — doesn't the AI still have to map free text into the right typed relationship, which is the same semantic inference that just failed?</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary><span class="qa-q-label">Q</span> Does the ontology need to be generic, and who does the typing?</summary>
+        <div class="qa-answer">
+          <p class="qa-summary-line">Generic relationship schema, controlled vocabulary, and a strict split between relationship extraction (unreliable for AI) and relationship reasoning (capable) — with a trust-tier hierarchy for who's allowed to type a relationship.</p>
+          <div class="qa-turn">
+            <p class="qa-turn-label">You</p>
+            <p>The second framing is the one I would adopt: the ontology should be generic, but the typing authority should be explicit. The key learning from E4 is not "we need better relationship types" — it is "we cannot assume the AI is a trustworthy source of relationship typing when the distinction itself is the thing under investigation." Use a generic Relationship model (source_entity, target_entity, relationship_type, scope, effective_date, source, confidence) with a controlled vocabulary (governance_owner, operational_owner, technical_dependency, regional_user, ...) instead of bespoke schemas per overloaded term.</p>
+            <p>There are two separate AI tasks: Task A, relationship extraction ("what relationship does this document describe?" — the E4 problem), and Task B, relationship reasoning ("given two typed relationships, are they conflicting?" — where the graph helps). The experiments showed Task B is reasonably capable; Task A is unreliable without stronger grounding. Therefore source systems should own as much typing as possible — a governance registry should export a typed relationship object, not "Owner: Finance Systems Team," and the AI should not reinterpret it. For messy documents, the AI's role changes: it should propose candidate relationships requiring confirmation, not assert discovered facts. I'd model evidence sources in three tiers: Tier 1 (structured authoritative — CMDB, EA repository, governance registry) can directly create edges; Tier 2 (structured but inferred — Jira metadata) AI can assist but must preserve provenance; Tier 3 (unstructured — emails, Slack, interview notes) AI extracts candidates, not facts. The AI should not be the owner of enterprise semantics — it should be a reasoning layer over enterprise semantics, and a proposal engine for missing semantics. This sharpens the MVP away from "AI builds an enterprise graph from documents" (dangerous, effectively Option 1, already rejected for feasibility) toward "AI investigates change-impact questions using an existing enterprise graph, then identifies gaps and proposes missing relationships with evidence."</p>
+          </div>
+          <div class="qa-turn">
+            <p class="qa-turn-label">Claude</p>
+            <p>Validated the Task A/Task B split as a direct match to the experimental results, not an independently-designed idea. Flagged one problem before treating this as final: the "confidence: 0.62" figure in the Tier 3 proposal example is exactly the kind of unfounded numeric precision this project has fought since the first experiment — where would that number actually come from, and would a human be able to audit it?</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="qa">
+        <summary><span class="qa-q-label">Q</span> You are right to challenge the 0.62 — what should replace it?</summary>
+        <div class="qa-answer">
+          <p class="qa-summary-line">Replaced AI self-confidence with an auditable evidence basis, plus a concrete bootcamp-scale worked example proving the sharpened MVP is buildable at the same small scale as every prior test case.</p>
+          <div class="qa-turn">
+            <p class="qa-turn-label">You</p>
+            <p>A model-generated confidence score would recreate the exact failure mode we are trying to avoid: "the AI sounds precise, therefore the human trusts it." A number without an auditable derivation is not confidence — it is presentation. Replace it with an evidence basis: source count, source tiers, recency, extraction basis (the specific phrase matched), and validation status — the human can challenge the inputs. If a score is needed at all, it should be deterministic, computed from transparent rules (source authority, corroboration count, recency, explicitness, validation status), never generated by the LLM. The AI can explain the evidence; it should not grade itself.</p>
+            <p>MVP correction: agreed, it should explicitly start with a small seeded enterprise graph, not ingestion — the experiment should not pretend to solve "can we automatically build the enterprise graph" (that was effectively Option 1, already rejected). The narrower MVP question: "given a trusted semantic backbone, can AI safely investigate change-impact questions and identify uncertainty?" Worked a bootcamp-scale graph: 5-10 entities (CRM, OMS, Payment Gateway; Customer Returns, Order Fulfilment; Sales Systems, Regional Operations, Customer Service teams) with seeded relationships, then a messy evidence pack (ServiceNow says OMS retired, Jira says migration complete, Slack says Germany returns team may still use it) — the AI's job is not "discover OMS's relationships" (already known) but "given known relationships and new evidence, what remains uncertain before this decision?" The deeper boundary: the graph solves "what does this organisation mean?"; the AI solves "what does the evidence imply, given that meaning?" Asking AI to solve both simultaneously from raw documents was the mistake E4 exposed.</p>
+          </div>
+          <div class="qa-turn">
+            <p class="qa-turn-label">Claude</p>
+            <p>Agreed and incorporated in full — the evidence-basis replacement, the deterministic-score fallback, and the worked CRM/OMS/Payment Gateway example are all recorded in <code>enterprise_ontology_design.md</code> as the closing design conclusion.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <footer>
-    Mirrors <code>reports/journey.md</code> — regenerated after each stage completes. Next: <strong>demo the MVI</strong>, then Ideation. MVP2 (a runtime layer, and the unified AI+canvas patch pipeline) is scoped as design work, deliberately left for after a demo.
+    Mirrors <code>reports/journey.md</code> — regenerated after each stage completes. Evaluation Dataset Creation is complete, including two same-day follow-up experiments reaching a settled conclusion — LLMs are unreliable at discovering enterprise semantics from unstructured evidence alone, which is exactly where a structured ontology/graph becomes necessary. Prompt experimentation is closed. User Research is paused, honestly, on recruitment access. The product-design bridge is done: a minimum ontology, a Task A (extraction, unreliable) vs. Task B (reasoning, capable) split, a trust-tier model, an evidence-basis correction replacing AI self-confidence, and a sharpened, bootcamp-buildable MVP are all defined in <code>enterprise_ontology_design.md</code>. Next up: build the bootcamp-scale prototype from the worked example, and separately, resume User Research recruitment when possible. MVP2 (a runtime layer, and the unified AI+canvas patch pipeline) remains scoped as design work.
   </footer>
 
 </div>

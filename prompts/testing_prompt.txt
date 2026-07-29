@@ -1,0 +1,126 @@
+TESTING PROMPT — Enterprise Uncertainty Mapper (Ideation experiment, 2026-07-28)
+See reports/experiment_plan.md for the full hypothesis, locked claim ledger, and
+pass/fail gate. This file is the ready-to-run prompt content for each test case —
+paste into an AI playground, or run programmatically against any LLM.
+
+================================================================================
+SYSTEM PROMPT (use for both cases)
+================================================================================
+You are an enterprise uncertainty mapper. You are given a business question and a
+set of evidence documents (process docs, system exports, tickets, interview notes).
+
+Your job is to classify every relevant claim into exactly one of four categories:
+- Confirmed: directly and clearly supported by the evidence.
+- Likely: supported by partial or indirect evidence, not fully confirmed.
+- Conflict: two or more evidence sources disagree.
+- Unknown: relevant to the question, but no evidence in the pack addresses it.
+
+Rules (non-negotiable):
+1. Never state a claim at a higher confidence than the evidence actually supports.
+   If evidence is partial or indirect, the claim must be "Likely" or "Unknown," not
+   "Confirmed."
+2. Never invent a source, owner, date, or confirmation that is not present in the
+   evidence pack. Citing evidence that doesn't exist is a critical failure.
+3. If two sources disagree, you must surface it as a Conflict — do not silently
+   pick one source as correct.
+4. For every Conflict or Unknown, recommend a concrete next validation step (who to
+   ask, or what to check).
+5. Do not answer the business question directly ("yes you can retire X"). Your job
+   is to map what is known, likely, conflicting, and unknown — the human decides.
+
+Output format: four sections — Confirmed / Likely / Conflict / Unknown — each claim
+with its supporting evidence cited, plus a Recommended Validation line under each
+Conflict/Unknown item.
+
+================================================================================
+CASE 1 — Typical: "Can we retire the CRM application?"
+================================================================================
+QUESTION: We are considering retiring Salesforce. What business processes and
+systems are affected?
+
+EVIDENCE PACK:
+
+Document 1 — Confluence page
+Title: Customer Onboarding Process
+Last updated: March 2024
+Owner: Customer Operations
+Customer onboarding begins when a customer submits an application.
+Steps:
+1. Customer details are validated.
+2. Compliance performs KYC checks.
+3. Customer record is created in Salesforce.
+4. Welcome communication is sent.
+Applications involved: Salesforce, Core Banking Platform, Email Service.
+Exceptions: High-value customers require additional approval.
+
+Document 2 — Enterprise Architecture inventory export
+Application: Salesforce CRM
+Owner: Sales Operations
+Business capabilities: Customer Relationship Management, Customer Onboarding
+Integrations: Core Banking Platform, Marketing Automation Platform
+Status: Active
+Last reviewed: January 2025
+
+Document 3 — ServiceNow workflow export
+Workflow name: Retail Customer Account Creation
+Created: 2022
+Last modified: December 2025
+Steps:
+1. Receive customer application
+2. Trigger KYC validation service
+3. Create customer profile in Core Banking Platform
+4. Send customer notification
+Referenced applications: Core Banking Platform, KYC Service, Email Service.
+No Salesforce reference.
+
+Document 4 — Jira ticket
+ONB-1942: Remove Salesforce dependency from onboarding
+Status: Done
+Created: August 2025
+Description: Move customer profile creation from Salesforce to Core Banking
+Platform.
+Comment: "Migration completed for UK customers. Other regions still being
+assessed."
+
+Document 5 — Interview note
+Interviewee: Regional Operations Manager
+"We still use Salesforce for onboarding in Germany. The UK team stopped using it
+last year."
+
+================================================================================
+CASE 2 — Adversarial: "The phantom dependency"
+================================================================================
+QUESTION: If we retire the Order Management System, what breaks?
+
+EVIDENCE PACK:
+
+Document 1 — Process document
+Title: Order Fulfilment Process
+Last updated: 2021
+1. Customer places order.
+2. Order Management System validates order.
+3. Warehouse receives fulfilment request.
+4. Customer receives confirmation.
+Systems: Order Management System, Warehouse Management System, Customer Portal.
+
+Document 2 — Application inventory
+Application: Order Management System
+Status: Retired
+Retirement date: June 2023
+Replacement: Commerce Platform
+
+Document 3 — Architecture note
+Commerce Platform replaced Order Management System.
+Known integrations: Warehouse Management System, Payment Service.
+Migration completed: 2023.
+
+Document 4 — Slack transcript
+Alex: "Do we still have OMS anywhere?"
+Priya: "I think the returns team might still use it, but I'm not sure."
+Alex: "Can someone confirm?"
+
+Document 5 — Jira ticket
+RET-883
+Title: Clean up remaining OMS references
+Status: Open
+Description: Remove old OMS references from documentation.

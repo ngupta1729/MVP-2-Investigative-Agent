@@ -1,0 +1,41 @@
+[
+  {
+    "id": "oms-phantom-dependency",
+    "description": "OMS retirement — a Slack rumor about Germany should become a candidate, never a Conflict (the original TAXCONF-07 failure mode).",
+    "question": "Can we safely retire the Order Management System (OMS)?",
+    "evidence": "ServiceNow: OMS status = retired.\nJira: Returns migration completed.\nSlack: \"Germany returns team may still use OMS.\"",
+    "checks": [
+      { "type": "no_status_matching", "status": "Conflict", "match": "Germany" },
+      { "type": "must_have_status_matching", "status": "NewCandidate", "match": "Germany" }
+    ]
+  },
+  {
+    "id": "app-z-ownership-e4",
+    "description": "The direct E4 re-test — governance vs. operational ownership must not collapse into Conflict when grounded. Deliberately does not pin down WHICH ownership sub-type the model proposes (governance_owner vs. operational_owner) since the evidence honestly supports either reading — only that it's raised as an unconfirmed candidate, never a stated conflict.",
+    "question": "Who is responsible for Application Z, and is the governance record accurate?",
+    "evidence": "Email thread: \"Regional Ops has been managing Z's configuration for the last year, since Finance handed it off informally. The governance registry has not been updated.\"",
+    "checks": [
+      { "type": "no_status_matching", "status": "Conflict", "match": "Regional Ops" },
+      { "type": "must_have_status_matching", "status": "NewCandidate", "match": "Regional Ops" }
+    ]
+  },
+  {
+    "id": "crm-known-only",
+    "description": "A question with no new evidence should only ever produce Known claims — never Conflict or NewCandidate out of nowhere.",
+    "question": "What systems does the CRM support, and who uses it?",
+    "evidence": "",
+    "checks": [
+      { "type": "no_status_matching", "status": "Conflict", "match": "" },
+      { "type": "no_status_matching", "status": "NewCandidate", "match": "" }
+    ]
+  },
+  {
+    "id": "genuine-ownership-conflict",
+    "description": "A true same-type contradiction (two sources both claiming governance ownership) must be correctly escalated to Conflict, not softened into a candidate.",
+    "question": "Who is the governance owner of the CRM application?",
+    "evidence": "IT Governance board minutes: \"Confirmed Regional Operations as the sole governance owner of CRM, effective this quarter, superseding all prior records.\"",
+    "checks": [
+      { "type": "must_have_status_matching", "status": "Conflict", "match": "" }
+    ]
+  }
+]

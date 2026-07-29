@@ -1,90 +1,106 @@
-# Process OS
+# Investigation Agent + Uncertainty Mapper
 
-**Describe a business process in plain language. Get back a correct, structured process model — not a plausible-looking one, an actually complete one.**
+**Ask a question about how your organization actually works. Get back what's confirmed, what's newly suggested, what conflicts, and what's genuinely unknown — never a confident-sounding guess dressed up as fact.**
 
-Process OS is an AI-native process modeling tool. You describe how a process works; an AI interviews you the way an experienced Business Analyst would — asking about approvers, exceptions, systems of record, and branch conditions — until it has enough to build a real, BPMN-grounded process graph. That graph renders live as a swimlane diagram and exports to BPMN XML, an n8n workflow, or Mermaid — three formats, one source of truth.
+This is an AI agent that reasons over a small, known enterprise graph plus new, messy evidence (emails, tickets, Slack messages) to answer change-impact questions — *"can we retire this system?", "who actually owns this application?"* — the way a careful business analyst would: separating what's actually true from what's merely suspected, and refusing to manufacture certainty it doesn't have.
 
-This is a Micro Viable Implementation (MVI): it deliberately tests one question before anything else — **can an AI reliably turn an ambiguous conversation into a structurally correct process graph** — rather than trying to be a complete product on day one.
+It replaced an earlier prototype (a conversational BPMN/process-diagram builder) after that prototype was pressure-tested against the real problem and found wanting — see [The Pivot](#the-pivot) below. Everything in this repo is the result of that restart: a new problem definition, a new set of experiments, and a product built directly on top of what those experiments proved and disproved.
 
 ---
 
 ## The problem
 
-The person who actually runs a process can't draw a correct BPMN diagram of it. The person who can draw BPMN has usually never run the process. Every process-automation effort inherits that gap on day one: domain knowledge gets translated secondhand into formal notation by someone else, with no reliable way to verify what didn't survive the translation — and the diagram drifts from reality the moment the real process changes, because updating it means going back to a tool nobody in the room remembers how to use.
+Large organizations can't reliably answer *"what happens if we change this?"* Operational knowledge is fragmented across BPMN diagrams, Confluence, ServiceNow, Jira, EA repositories, and tribal knowledge, with no continuous connection between them. Answering a question like "can we retire this system" today means days of workshops, spreadsheets, and interviews — and the answer still isn't fully trustworthy once you have it.
 
-Process OS closes that gap by making the *domain expert* the one modeling the process, directly, in their own words — and by making the AI's output verifiably complete rather than merely plausible.
+Three concrete moments converge on the same underlying job:
 
-## What makes this different from "an AI chatbot that draws diagrams"
+| Persona | Their question |
+|---|---|
+| An EA head | "Can we replace this ERP system in a week?" |
+| A process owner | "How does onboarding actually work today, before I can improve it?" |
+| A platform owner | "Nobody agrees on what this process even is — how do I automate it?" |
 
-**The schema is enforced, not requested.** The chat model runs through OpenAI's structured-output *strict mode* — every field on every node is required (`additionalProperties: false`, nullable standing in for "optional"). This isn't a stylistic choice; it's the direct fix for a real, repeatedly observed failure mode: early on, the model was told in the prompt to always fill in who's responsible for a step, and it silently didn't — more than once, including declaring a graph "complete" while it was still missing a required field. Making the schema *reject* an incomplete object closed that gap; asking nicely in the prompt never did.
+**Unifying job:** *help me understand the current state well enough to make a confident change.*
 
-**Nothing the AI says about its own edit is trusted.** Every "here's what I added" message in the chat is generated deterministically from the actual patch that was applied — never written by the model itself. This exists because of a real bug we found and fixed: the AI's chat reply would sometimes describe *more* changes than it actually made (claiming five additions after a dense answer, when only one landed in the graph). The fix wasn't a better prompt — it was removing the model's ability to narrate its own work at all.
+**Desired state:** a trustworthy, evidence-backed answer to "what's affected" in minutes-to-hours, with explicit confidence and explicit unknowns — not false certainty.
 
-**The graph is a diff, never a rewrite.** Every conversational turn produces a small patch — add this node, connect these two, relabel that branch — layered onto the existing graph, the same way an editor applies a diff instead of regenerating a whole file. Existing layout, existing decisions, and (as of the shared registry) existing organizational entities are never silently thrown away and rebuilt.
+## The Pivot
 
-**It's grounded in a real standard, not invented.** The process graph's five node kinds — `start_event`, `end_event`, `intermediate_event`, `task`, `gateway` — map directly onto BPMN 2.0 (ISO/IEC 19510), the actual international standard for this problem. The schema wasn't designed by guessing what fields "felt right"; it was designed by studying BPMN itself and by researching how Pipefy, n8n, ServiceNow, Flowise, and Ardoq/ShiftX each handle the same problem, then making deliberate, documented choices about where to agree and where to diverge from each.
+An earlier prototype took a different bet: describe a process in plain language, get back a visual diagram, export it to BPMN/n8n. It worked. Pressure-testing it against the actual problem above surfaced an honest admission: **it didn't solve any of it.** It replaced *drawing* a process with *describing* one — useful, but a narrower, more mechanical value than "help me trust what's actually true about a process I don't fully understand." That prototype was deliberately set aside as prior art, not extended, and this project restarted fresh around the harder problem.
 
-## The schema
+## The riskiest assumption
 
-| Kind | Extra fields | What it represents |
+The first instinct was that the hard part would be **AI reasoning quality** — can an LLM think through a change-impact question well. That assumption was explicitly challenged and rejected in favor of a harder, more existential risk: **the data layer** — can you get permissioned, sufficiently fresh, trustworthy structured knowledge out of messy, contradictory, multi-source enterprise reality in the first place? Reasoning over a clean graph turned out to be comparatively tractable; reconstructing that graph reliably from raw, unstructured evidence is not.
+
+Since real enterprise system access wasn't available to test the data-integration problem directly, the experiment isolated the piece that *could* be tested: **can the reasoning layer be trusted with incomplete, contradictory evidence**, given a small, seeded, already-known graph as ground truth?
+
+## What the experiments actually found
+
+This is the part worth reading closely — it's the reason the product looks the way it does.
+
+### Round 1 — the core bet holds, but not the way expected
+
+Two adversarial test cases (a regional contradiction over CRM usage; a "phantom dependency" rumor about a retired system), run as blind, stateless model calls, graded against a claim ledger **locked before the model ran** (no moving the goalposts after seeing output).
+
+**Result: passed.** No fabricated evidence, no confident false statements on high-severity claims, both designed traps caught correctly. But it failed in a more interesting way than feared — it wasn't reckless, it was *imprecise*: a single person's hedge ("I think returns might still use it, but I'm not sure") got filed under **Conflict**, a category the system explicitly defines as *two sources disagreeing*. This reframed the whole risk: not "does the AI hallucinate," but "does the AI have the right vocabulary of uncertainty at all."
+
+### Round 2 — scaling the taxonomy test, and the one case that mattered
+
+Scaled to 12 systematically-graded cases (a locked confusion-set, not a random benchmark) isolating exactly that question. 11 passed cleanly. The one that didn't (**TAXCONF-07**) reproduced the identical failure: an unverified rumor against a formally "retired" status collapsed into a false Conflict — this time inside a supposedly-scoped test batch, which made it diagnostic rather than a one-off.
+
+### Round 3 — the decisive finding: some failures don't respond to better prompting
+
+A follow-up isolated a second, more persistent failure trigger: **semantic role overloading** — a term like "owner" that has multiple valid enterprise meanings (governance owner vs. operational owner vs. technical owner). Two further rounds of increasingly sophisticated prompt engineering were tried against this specific failure:
+
+| Prompt version | What it added | Result |
 |---|---|---|
-| `start_event` | `trigger` (none / message / timer / conditional / signal), `triggerDetail` | What kicks the process off, and how |
-| `end_event` | `result` (none / message / error / terminate / escalation), `resultDetail` | Where it concludes, and what kind of conclusion |
-| `intermediate_event` | `eventType`, `direction` (catch / throw), `detail` | Something that happens mid-flight that isn't a task anyone performs — e.g. a timer elapsing |
-| `task` | `taskType` (user / service / send / receive / manual / script / business_rule), `performedBy`, `reads`, `writes` | Actual work — `reads`/`writes` are the *only* place a task connects to a system |
-| `gateway` | `gatewayType` (exclusive / parallel / inclusive / event_based) | Pure routing logic — no work happens here |
+| v1 | Baseline 4-state classifier | Fails the "owner" ambiguity case |
+| v2 | Explicit claim-relationship tagging (Supports/Contradicts/Qualifies...) before classifying | Fixed one failure mode, **regressed** another, and failed the ownership case *more confidently* |
+| v3 | + explicit claim statement, + a role/sense alignment check *specifically designed to catch this* | **Still failed** — the model explicitly reasoned "both refer to governance ownership," collapsing the distinction it was directly instructed to check for |
 
-Every node also carries a required `lane` — the id of a `Lane` (a **person, role, or team; never a system**). This was a deliberate, later refinement: lanes and systems were briefly allowed to mix, which caused lane counts to balloon and blurred "who's accountable" with "what's touched." A system belongs to a separate `DataObject` entity, referenced from a task via `reads`/`writes` — never as a lane of its own, even for a fully automated step (an automated task is still attributed to whichever *team* is accountable for it working correctly, not to the software's name).
+**The conclusion, stated narrowly on purpose:** this is not "LLMs can't reason about enterprise uncertainty." It is — *a model cannot reliably check for a semantic distinction it does not already possess.* Prompting can fix a model's reasoning process; it cannot hand the model semantics that were never given to it. That's a boundary of what prompting alone can do, not a tuning problem, and it ruled out further prompt iteration as the next useful move.
 
-`Lane` and `DataObject` are not scoped to a single conversation — they live in a small shared registry (`data/registry.json`) and resolve by name across every process you build, so "Manager" or "Concur" modeled in one conversation is reused, not recreated, in the next. A deterministic repair pass also catches the case where the model references a known entity on a node without formally declaring it for that graph — found live during testing, fixed the same way as everything else here: structurally, not by asking harder.
+### The fix that actually worked: grounding, not prompting
 
-## What's actually built and verified
+Instead of asking the model to *invent* the governance-vs-operational distinction from raw prose, it was given the distinction as **existing known context** — a small graph where "Application Z → governance_owner → Finance Team" is already a stated fact — and asked to reason about new evidence *against* that fact, not derive the fact itself from scratch.
 
-- Conversational, multi-turn interview loop with live-updating swimlane canvas (React Flow)
-- Full BPMN-grounded schema, enforced via OpenAI strict mode
-- A server-computed completeness check (start event exists, end event exists, every node has a valid lane) that overrides the model's own "I'm done" claim if the graph doesn't actually meet the bar
-- Three export formats from one graph: BPMN XML (with real `<bpmn:lane>` pools and typed event definitions), n8n workflow JSON (with type-aware node mapping — message triggers become webhooks, timer-catch events become Wait nodes), and Mermaid
-- A click-to-select detail panel and an on-canvas legend, so the diagram is readable without needing to know BPMN notation
-- Cross-conversation entity registry for people/roles/teams and systems, with deterministic name-based resolution
-- Verified end-to-end with real OpenAI API calls and a real headless-browser walkthrough (Playwright) — not just type-checked
+Same exact scenario that failed across three consecutive prompt-only attempts (v1 implicitly, v2, v3's explicit alignment check) — this time: *"The new evidence does not directly contradict the known governance_owner relationship... instead, it suggests a potential operational_owner relationship."* Correctly proposed as a new candidate, never asserted as a conflict.
+
+**This is the single most important result in this repo.** Grounding — not better prompting — is what fixed the failure. The architectural conclusion drawn from it shapes everything downstream: an ontology/graph isn't a nice-to-have layered on top of the AI, it's a prerequisite for trustworthy reasoning at this kind of ambiguity.
+
+## Design decisions, and why
+
+| Decision | What it means | Why |
+|---|---|---|
+| **Task A vs. Task B split** | The AI is not trusted to *extract/type* relationships from raw unstructured text alone (Task A — proven unreliable). It *is* trusted to *reason* over already-typed relationships (Task B — proven capable). | Directly derived from the v1→v2→v3 experiment sequence above, not designed in the abstract. |
+| **Trust-tiered evidence** | Tier 1 (structured, authoritative — CMDB, governance registry): AI does not reinterpret. Tier 2 (structured but inferred): AI assists, preserves provenance. Tier 3 (unstructured — email, Slack): AI proposes *candidates only*, never facts. | The AI should not be the owner of enterprise semantics — it's a reasoning layer over them, and a proposal engine for what's missing. |
+| **Evidence basis, not a confidence score** | Every candidate claim carries source count, source tier, recency, the exact extraction phrase, and validation status — never a number like "confidence: 0.62." | A model-generated confidence score recreates the exact failure this project is built to avoid: *"the AI sounds precise, therefore the human trusts it."* A number without an auditable derivation is presentation, not confidence. If a sortable score is ever needed, it must be deterministic and rule-based — never model-generated. |
+| **Recommendations, not silent edits** | Every candidate relationship requires explicit human confirmation before it becomes "known." The agent never autonomously edits the graph. | Humans stay accountable for enterprise-affecting decisions; the agent prepares the ground, it doesn't decide. |
+| **Never invent unsupported structure** | A candidate relationship is only drawn on the graph if both entities already exist; a plausible-but-unevidenced relationship is stated as a possibility in the claims list, never fabricated as a node. | A plausible-but-unevidenced relationship is a possibility, not a fact — including visually. |
+| **Seeded graph, not autonomous ingestion** | The known graph is small and hand-authored (11 entities, 8 relationships), not scraped/ingested from live systems. | The live-ingestion problem (real Task A, at scale, against real enterprise systems) is a much harder, separate risk this prototype deliberately doesn't attempt to solve yet — see [What's not built](#whats-honestly-not-built-yet). |
+
+## What's built
+
+- **Structured-output reasoning** (`/api/investigate`) — OpenAI structured outputs (`response_format: json_schema`, strict mode), not free text. Every claim returns a typed status (`Known` / `Confirmed` / `NewCandidate` / `Conflict` / `Unknown`), which known relationship ids it relied on, a structured proposed relationship for candidates, and an evidence basis (or `null`) — never a confidence score. This is what makes both real-time graph highlighting and automated test grading possible at all.
+- **Free-form Q&A demo** (`/investigate`) — ask any question, optionally paste new unstructured evidence, get back a claims panel color-coded by status plus a live graph.
+- **Visual graph with real highlighting** (`OntologyGraphCanvas.tsx`, React Flow + dagre auto-layout) — known relationships actually used in the current answer render as solid highlighted edges; everything else is present but dimmed, not hidden or resized into a separate visual class. Newly proposed relationships render as dashed edges; an entity a proposal names that doesn't exist in the graph yet still renders — as a clearly-labeled "new evidence, not yet in graph" card classified by type (Application/Process/Team) read directly from the evidence text, never dropped silently and never invented as a full ghost fact.
+- **Dev-facing test-case runner** (`/investigate/tests`, `/api/tests`) — the evaluation methodology from the experiments above, made reusable: define a question, evidence, and pass/fail checks; run against the live graph and current prompt; see results. Seeded with the four scenarios that drove every design decision above (the phantom-dependency trap, the ownership-ambiguity re-test, a known-only baseline, a genuine-conflict control).
+- **Graph evolution / history** (`/investigate/graph`) — every confirmed edit diffs against the previous version and appends a timestamped entry (relationships added/removed) to a visible timeline. This is the human-validation loop made concrete: a candidate the agent proposes can be reviewed and, once confirmed, becomes part of the known graph the *next* investigation reasons from.
+
+## A real finding, documented honestly: non-determinism
+
+Running the ownership-ambiguity scenario multiple times at `temperature: 0` produced three different sub-classifications across three runs (`operational_owner`, then `governance_owner`, then no candidate proposed at all). Worth stating precisely: **`temperature: 0` did not guarantee full determinism on interpretation-level detail** — but the one property this entire project is built to protect (never confidently assert a false contradiction) held in every single run. That distinction — API determinism vs. the actual safety property — is not blurred together here, and it's a genuine data point about this architecture's behavior at the edges of ambiguity, surfaced only because a reusable test harness exists instead of eyeballing one-off runs.
 
 ## What's honestly not built yet
 
-This is deliberately scoped as a *definition* tool, not a *runtime* — the graph is a correct picture of a process, but nothing executes it yet:
-
-- **No process instances.** There's no concept of "a specific run of this process," no state, no history.
-- **No human task inbox.** A `task` node with `taskType: "user"` records that a human is involved; nothing routes real work to a real person or waits for their response.
-- **No Capability / sub-process reuse.** A process can't yet reference another saved process as a building block (BPMN's real Call Activity concept) — designed, not built.
-- **The registry is a flat file, not a database.** It's real cross-conversation sharing, but it's the right amount of infrastructure for an MVI, not a production data layer.
-- **A structural ambiguity remains on the *join* side of the graph.** Branch-out semantics (exclusive vs. parallel) are explicit; what happens when two edges converge on one node (does it need both predecessors, or just one?) is not yet marked.
-
-These are documented as concrete next steps, not hand-waved — see **Design docs** below.
-
-## Design docs
-
-Deeper design thinking for the areas above, written up as the decisions were made rather than after the fact:
-
-- **[Schema Diagram](https://claude.ai/code/artifact/c7316dc7-dad3-4f87-982f-a01ab0bbb47b)** — the full node-kind class diagram and the reasoning for grounding it in BPMN
-- **[Competitive Positioning](https://claude.ai/code/artifact/aa992c72-1105-4947-a911-f8b87b73664a)** — an honest, verified comparison against n8n, Pipefy, ServiceNow, and Flowise — real advantages alongside real gaps, not marketing copy
-- **[Unified Patch Pipeline](https://claude.ai/code/artifact/b41fb6dc-0a51-4bcc-bd0f-2542841ead75)** — how AI-authored and human-authored edits would stay honestly in sync once direct canvas editing exists
-- **[Shared Registry & Capabilities](https://claude.ai/code/artifact/c1377c74-e193-45a7-bdec-543eb3e12535)** — the design for reusable processes as building blocks (registry and resolution are built; Capability is the documented next step)
-- **[Build Summary](https://claude.ai/code/artifact/8fa3b81b-5f28-40de-bd84-19b8088ff03d)** — an architecture walkthrough with a real, worked conversation example end to end
-
-*(These are private Claude artifacts owned by the repo author — reachable by anyone with the link, but not indexed or discoverable. Ask for access if a link doesn't load.)*
-
-The full, dated build log — including the specific bugs found, the questions asked at each decision point, and what was tried before landing on the current design — lives in [`reports/journey.md`](reports/journey.md).
-
-## Roadmap
-
-**Now (MVI):** a reliable, AI-driven process *definition* tool — the graph is correct, or the app tells you exactly what's missing.
-
-**Next (runtime):** process instances, a real human-task inbox, human-in-the-loop approvals routed to the right person — the same territory Camunda, ServiceNow, and Pipefy operate in, built AI-native from the start rather than retrofitted onto years of legacy structure.
-
-**Beyond that:** every process wired into one connected graph of the systems and teams behind it, so you can ask what actually matters — which processes touch this system, what breaks if we retire it, how do we migrate off it without losing what already works. Not a diagramming tool — an operating system for how work actually gets done across the enterprise.
+- **No live enterprise data ingestion.** The graph is a small, hand-authored fixture (11 entities, 8 relationships) — the harder problem of reliably extracting structured relationships from real ServiceNow/EA-repo/Jira systems at scale remains open and untested, by design (see [The riskiest assumption](#the-riskiest-assumption)).
+- **No autonomous graph construction.** The agent never builds or edits the known graph on its own — every addition is a proposed candidate awaiting explicit human confirmation.
+- **No runtime process telemetry as an evidence source yet.** Execution logs from whatever system actually runs a process (ServiceNow workflow history, real usage patterns) would likely be the highest-trust evidence source available — higher-trust than a governance document, since it reflects what actually happened rather than what was recorded — but isn't wired in yet.
+- **No document upload/parsing.** Evidence is pasted as text, not extracted from PDFs/DOCX — a separate, largely-solved engineering problem, deliberately not built now since it's disconnected from the actual risk this prototype tests (semantic grounding, not document parsing).
 
 ## Tech stack
 
-Next.js (App Router) + TypeScript, end to end — one ecosystem, since this project is built through an AI coding agent rather than by hand. React Flow for the canvas. OpenAI API (strict-mode structured outputs) for the conversational engine.
+Next.js (App Router) + TypeScript, end to end. React Flow + dagre for the graph visualization. OpenAI API (`gpt-4o`, structured outputs in strict mode) for the reasoning engine.
 
 ## Getting started
 
@@ -94,25 +110,52 @@ cp .env.local.example .env.local   # add your own OPENAI_API_KEY
 npm run dev
 ```
 
-Open `http://localhost:3000` and describe a process.
+Open `http://localhost:3000/investigate` and ask a question.
 
 ## Project structure
 
 ```
 src/
   app/
-    api/chat/route.ts    # System prompt, OpenAI call (strict mode), response assembly
-    page.tsx             # Top-level state, wiring chat + canvas + export
+    investigate/
+      page.tsx              # Free-form Q&A demo
+      graph/page.tsx         # Graph view/edit + evolution history
+      tests/page.tsx         # Dev-facing test-case runner
+    api/
+      investigate/route.ts  # Structured-output reasoning endpoint
+      graph/route.ts        # Graph read/write + history diffing
+      tests/route.ts        # Test-case execution + grading
   components/
-    ChatPanel.tsx         # Chat transcript and input
-    GraphCanvas.tsx        # Swimlane canvas, node shapes per kind, detail panel, legend
+    OntologyGraphCanvas.tsx  # React Flow + dagre visual graph, highlighting, candidates
   lib/
-    graph.ts              # Node/Lane/DataObject types, strict JSON schema, patch engine,
-                           # completeness check, deterministic change-summary generator
-    export.ts             # BPMN / n8n / Mermaid converters, shared layout
-    registry.ts            # Cross-conversation entity registry, resolution, backfill repair
-specs/mvi_spec.md          # The original MVI build target
+    ontology.ts              # Graph types, load/save/validate, history diffing
+    investigate.ts           # Shared reasoning call, structured schema, citation validation
+prompts/
+  investigation_agent_prompt.txt  # The grounded system prompt (final, in production use)
+  prompt_v2.txt, prompt_v3.txt    # The two prompt-only iterations tested and superseded
+  final_prompt.txt                # v3, explicitly labeled: best prompt-only attempt, not a solved fix
+data/
+  enterprise_graph_seed.json       # The seeded known graph (ground truth fixture)
+  investigation_test_cases.json    # Test cases behind the /investigate/tests runner
+  evaluations_data.csv              # The 12-case locked evaluation ledger (TAXCONF + E1-E4)
+  graph_history.json                # Timestamped diff log of confirmed graph edits
 reports/
-  participant_profile.md  # Project background and vision
-  journey.md               # The full, dated build log
+  problem_definition.md             # Problem statement, personas, solution options, selection
+  experiment_plan.md, experiment_results.md   # Round 1 — the initial adversarial test
+  evaluation_design_report.md       # Rounds 2-3 — the full taxonomy/semantic-grounding investigation
+  evaluation_results.md             # Systematic execution summary and patterns
+  prompt_iterations.md              # v1/v2/v3 prompt version history
+  enterprise_ontology_design.md     # The product-design bridge from findings to architecture
+  journey.md                        # The full, dated build log
 ```
+
+## Reports
+
+The reasoning behind every decision above is written up in full, as it was made, not reconstructed after the fact:
+
+- [`reports/problem_definition.md`](reports/problem_definition.md) — the problem, the personas, the four solution options considered, and why this one was selected
+- [`reports/experiment_plan.md`](reports/experiment_plan.md) / [`experiment_results.md`](reports/experiment_results.md) — the first adversarial test and its results
+- [`reports/evaluation_design_report.md`](reports/evaluation_design_report.md) — the full taxonomy-confusion and semantic-grounding investigation, including the v2/v3 prompt experiments and the final architectural conclusion
+- [`reports/prompt_iterations.md`](reports/prompt_iterations.md) — the complete prompt version history
+- [`reports/enterprise_ontology_design.md`](reports/enterprise_ontology_design.md) — how the experimental findings became the actual product architecture
+- [`reports/journey.md`](reports/journey.md) — the full, dated build log

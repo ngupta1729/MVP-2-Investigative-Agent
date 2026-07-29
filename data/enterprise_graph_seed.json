@@ -1,0 +1,32 @@
+{
+  "description": "Small, hand-authored graph fixture per enterprise_ontology_design.md's bootcamp-scale MVP. Tier 1/2 relationships only — these are pre-known, not discovered by the AI. Used to test whether the Investigation Agent can correctly reason (Task B) about new evidence given this grounding, including whether grounding helps it correctly type new evidence (a harder version of Task A) rather than falsely conflicting it.",
+  "vocabulary": [
+    "governance_owner", "operational_owner", "technical_owner",
+    "business_dependency", "technical_dependency", "data_dependency",
+    "regional_user", "process_participant", "system_manager",
+    "supports", "used_by"
+  ],
+  "entities": [
+    { "id": "app-crm", "type": "Application", "name": "CRM" },
+    { "id": "app-oms", "type": "Application", "name": "Order Management System" },
+    { "id": "app-payment-gateway", "type": "Application", "name": "Payment Gateway" },
+    { "id": "app-z", "type": "Application", "name": "Application Z" },
+    { "id": "proc-customer-mgmt", "type": "Process", "name": "Customer Management Process" },
+    { "id": "proc-returns", "type": "Process", "name": "Returns Process" },
+    { "id": "proc-order-fulfilment", "type": "Process", "name": "Order Fulfilment" },
+    { "id": "team-sales-systems", "type": "Team", "name": "Sales Systems Team" },
+    { "id": "team-regional-ops", "type": "Team", "name": "Regional Operations" },
+    { "id": "team-customer-service", "type": "Team", "name": "Customer Service" },
+    { "id": "team-finance-systems", "type": "Team", "name": "Finance Systems Team" }
+  ],
+  "relationships": [
+    { "id": "rel-1", "source": "app-crm", "type": "supports", "target": "proc-customer-mgmt", "tier": 1, "source_doc": "EA repository" },
+    { "id": "rel-2", "source": "app-crm", "type": "governance_owner", "target": "team-sales-systems", "tier": 1, "source_doc": "Governance registry" },
+    { "id": "rel-3", "source": "app-crm", "type": "used_by", "target": "team-customer-service", "tier": 1, "source_doc": "CMDB" },
+    { "id": "rel-4", "source": "app-oms", "type": "supports", "target": "proc-returns", "tier": 1, "source_doc": "EA repository" },
+    { "id": "rel-5", "source": "app-oms", "type": "technical_dependency", "target": "app-payment-gateway", "tier": 1, "source_doc": "EA repository" },
+    { "id": "rel-6", "source": "app-oms", "type": "operational_owner", "target": "team-regional-ops", "tier": 1, "source_doc": "Governance registry" },
+    { "id": "rel-7", "source": "app-z", "type": "governance_owner", "target": "team-finance-systems", "tier": 1, "source_doc": "Governance registry", "effective_date": "2025-01-01" },
+    { "id": "rel-8", "source": "app-z", "type": "operational_owner", "target": "team-regional-ops", "tier": 1, "source_doc": "Validated from Investigation Agent proposal", "effective_date": "2026-07-28" }
+  ]
+}
