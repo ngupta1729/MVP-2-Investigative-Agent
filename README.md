@@ -1,4 +1,4 @@
-# Investigation Agent + Uncertainty Mapper
+# Investigation Agent
 
 **Ask a question about how your organization actually works. Get back what's confirmed, what's newly suggested, what conflicts, and what's genuinely unknown — never a confident-sounding guess dressed up as fact.**
 
