@@ -4,7 +4,7 @@
 
 This is an AI agent that reasons over a small, known enterprise graph plus new, messy evidence (emails, tickets, Slack messages) to answer change-impact questions — *"can we retire this system?", "who actually owns this application?"* — the way a careful business analyst would: separating what's actually true from what's merely suspected, and refusing to manufacture certainty it doesn't have.
 
-It replaced an earlier prototype (a conversational BPMN/process-diagram builder) after that prototype was pressure-tested against the real problem and found wanting — see [The Pivot](#the-pivot) below. Everything in this repo is the result of that restart: a new problem definition, a new set of experiments, and a product built directly on top of what those experiments proved and disproved.
+It replaced an earlier prototype of a conversational BPMN/process-diagram builder https://github.com/ngupta1729/ProcessOS-MVP after that prototype was pressure-tested against the real problem and found wanting — see [The Pivot](#the-pivot) below. Everything in this repo is the result of that restart: a new problem definition, a new set of experiments, and a product built directly on top of what those experiments proved and disproved.
 
 ---
 
