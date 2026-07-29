@@ -1,4 +1,4 @@
-# Problem Definition — Enterprise Uncertainty Mapper
+# Problem Definition — Enterprise Investigation Agent
 
 **Created:** 2026-07-28, during the Ideation workout (steps `frame_the_problem`
 through `select_your_best_solution`). See [`journey.md`](journey.md#ideation--2026-07-28)
