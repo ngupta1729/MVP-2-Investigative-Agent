@@ -6,6 +6,60 @@ This is an AI agent that reasons over a small, known enterprise graph plus new, 
 
 It replaced an earlier prototype of a conversational BPMN/process-diagram builder https://github.com/ngupta1729/ProcessOS-MVP after that prototype was pressure-tested against the real problem and found wanting — see [The Pivot](#the-pivot) below. Everything in this repo is the result of that restart: a new problem definition, a new set of experiments, and a product built directly on top of what those experiments proved and disproved.
 
+# Snapshots of Prototype - https://www.linkedin.com/posts/nikhilgupta1985_in-the-mvp-i-started-with-a-simple-assumption-ugcPost-7488013944234786816-yMWQ/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAElrE0B8QQ9ZWGCJrJVctSWCQ-E0Mv8u1g
+
+In the MVP, I started with a simple assumption: 
+
+"If we could capture processes better, AI could help teams understand and improve them."
+
+But the harder question quickly became:
+"What happens if we change this system, process, or capability?"
+
+To answer that, you need to connect a reality most enterprises already have:
+📄 Process knowledge in Confluence
+⚙️ Incidents and workflows in ServiceNow
+🚀 Delivery context in Jira
+🤝 Customer and business relationships in CRM systems
+🏛️ Architecture knowledge spread across repos and people’s heads
+
+The challenge isn't the lack of information.
+
+It's the lack of connected context.
+
+So I built a prototype to explore:
+Can AI reason over this complexity safely?
+
+The goal wasn't to make AI confidently answer enterprise questions.
+
+It was to build with trust by design:
+✅ Every conclusion traces back to evidence
+✅ Facts are separated from assumptions
+✅ Conflicts are surfaced, not hidden
+✅ Uncertainty is visible
+
+I tested this through adversarial experiments using stale documentation, conflicting sources, incomplete ownership info and ambiguous relationships.
+
+The biggest learning:
+
+The problem wasn't just AI reasoning.
+
+AI cannot reliably infer enterprise meaning from disconnected information. 
+
+It needs a foundation.
+
+A structured understanding of the enterprise:
+→ processes
+→ systems
+→ teams
+→ capabilities
+→ relationships
+→ evidence
+
+That led to a new direction:
+
+🌐 Enterprise Context Graph
+A living map of how work gets done - giving AI the context to reason safely and helping organisations understand the impact of change before they act.
+
 ---
 
 ## The problem
